@@ -205,12 +205,13 @@
 
 ## 4. CHECKLIST SẢN PHẨM NỘP BÀI (DELIVERABLES)
 
-- [ ] **1. File Slide PPT:** Đúng 16 slide theo cấu trúc chuẩn, xuất định dạng `.pptx` và `.pdf`.
-- [ ] **2. Thư mục mã nguồn sơ đồ (`diagrams/`):**
-  - [ ] `erd.drawio` (hoặc `erd.dbml`) - do Thành viên A nộp.
-  - [ ] `architecture.drawio` - do Thành viên B nộp.
-  - [ ] `sequence_release.drawio` - do Thành viên A nộp.
-  - [ ] `sequence_checkin.drawio` & `device_state_machine.drawio` - do Thành viên B nộp.
-  - [x] `sequence_campaign_rollout.drawio` & `campaign_state_machine.drawio` - do Thành viên C nộp.
-- [ ] **3. Tài liệu Nhật ký Prompt AI (`docs/prompt-log.md`):** 1–2 trang ghi rõ prompt, output, phân tích điểm AI gợi ý sai và cách chỉnh sửa - do Thành viên D nộp.
-- [ ] **4. Thư mục Mock API Skeleton (`prototype/` - Điểm cộng):** Code chạy được giao diện Swagger UI cho 1 luồng check-in - do Thành viên D nộp.
+- [x] **1. File Slide PPT:** Đúng 16 slide theo cấu trúc chuẩn (`DASAN_OJT1_Group5_Presentation.pptx` + hồ sơ chi tiết `docs/member-d/SLIDES_MEMBER_D_AND_DECK_MASTER.md`).
+- [x] **2. Thư mục mã nguồn sơ đồ (`diagrams/`):**
+  - [x] `erd.dbml`, `erd.mmd` & `erd.png` - do Thành viên A nộp.
+  - [x] `architecture.mmd` & `dual_bank_watchdog.mmd` - do Thành viên B nộp.
+  - [x] `sequence_release.drawio`, `sequence_release.mmd` & `sequence_release.png` - do Thành viên A nộp.
+  - [x] `sequence_checkin.drawio`, `sequence_checkin.mmd` & `device_state_machine.mmd` - do Thành viên B nộp.
+  - [x] `sequence_campaign_rollout.drawio`, `sequence_campaign_rollout.mmd` & `campaign_state_machine.drawio/.mmd` - do Thành viên C nộp.
+  - [x] `ai_log_classifier_flow.mmd` - do Thành viên D nộp.
+- [x] **3. Tài liệu Nhật ký Prompt AI (`docs/prompt-log.md`):** 1–2 trang ghi rõ prompt, output thực tế từ LLM, phân tích điểm AI gợi ý sai và cách chỉnh sửa - do Thành viên D nộp.
+- [x] **4. Thư mục Mock API Skeleton (`prototype/` & `docs/member-d/mock_platform_demo.py` - Điểm cộng):** Code chạy được giao diện Swagger UI cho cả luồng Thiết bị (B) và luồng Quản trị RBAC / Four-Eyes / Audit / AI Validator (D).
