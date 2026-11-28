@@ -1,0 +1,176 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="state-device-task" name="07 - Device Task State Machine (UML B&amp;W)">
+    <mxGraphModel dx="1589" dy="918" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="910" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="init_11" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="40" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="box_12" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;PENDING&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Chờ giao trong Wave)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="165" x="185" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="box_13" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;DOWNLOADING&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Timeout 15m · Giữ 1 slot)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="495" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="box_14" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;INSTALLING&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Timeout 10m · Bank B)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="815" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="box_15" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;VERIFYING&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Timeout 5m · Watchdog)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="1135" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="box_16" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;SUCCESS&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Atomic DB + History)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="150" x="1435" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_17" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1525" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="box_19" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;FAILED&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Retry &lt;3 / Final)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="495" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="box_20" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;TIMEOUT&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Retry &lt;3 / Final)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="815" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="box_21" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.35;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&#39;font-size:11px;&#39;&gt;ROLLED_BACK&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:9px;&#39;&gt;(Bank A · No retry)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="66" width="175" x="1135" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_22" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="570" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_in_23" parent="fin_22" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="5" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_24" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="890" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_in_25" parent="fin_24" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="5" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_26" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1210" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fin_in_27" parent="fin_26" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="5" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="note_28" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#f7f7f7;strokeColor=#000000;strokeWidth=1.1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;QUY TẮC BẢO VỆ TRẠNG THÁI DEVICE TASK (Q5, Q6, Q7, Q9 &amp;amp; Core #5/#8):&lt;/b&gt;&lt;br&gt;1. &lt;b&gt;Download Slot (Q6):&lt;/b&gt; Giữ 1 slot khi &lt;b&gt;PENDING → DOWNLOADING&lt;/b&gt;; nhả ngay khi &lt;b&gt;DOWNLOADED / INSTALLING&lt;/b&gt;, &lt;b&gt;FAILED&lt;/b&gt; hoặc &lt;b&gt;TIMEOUT&lt;/b&gt;.&lt;br&gt;2. &lt;b&gt;Retry &amp;amp; Backoff (Q9):&lt;/b&gt; Tối đa 3 lần (1m → 5m → 15m). &lt;b&gt;ROLLED_BACK&lt;/b&gt;, &lt;b&gt;CAMPAIGN_ABORTED&lt;/b&gt; và &lt;b&gt;WAVE_DEADLINE_EXCEEDED&lt;/b&gt; không tự động retry.&lt;br&gt;3. &lt;b&gt;Reconciliation (#8):&lt;/b&gt; Check-in muộn đã chạy bản đích tự đối soát &lt;b&gt;TIMEOUT → SUCCESS&lt;/b&gt;; Watchdog quay về Bank A đối soát &lt;b&gt;TIMEOUT → ROLLED_BACK&lt;/b&gt;." vertex="1">
+          <mxGeometry height="118" width="1545" x="40" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="e_29" edge="1" parent="1" source="init_11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_12" value="&lt;b&gt;Campaign Engine&lt;/b&gt;&lt;br&gt;Tạo task">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_30" edge="1" parent="1" source="box_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_13" value="&lt;b&gt;Server Check-in&lt;/b&gt;&lt;br&gt;[RUNNING + Window + Slot]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_31" edge="1" parent="1" source="box_13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_14" value="&lt;b&gt;Device /result&lt;/b&gt;&lt;br&gt;[DOWNLOADED · Nhả slot]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_32" edge="1" parent="1" source="box_14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_15" value="&lt;b&gt;Device /result&lt;/b&gt;&lt;br&gt;[Flash Bank B + Reboot]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_33" edge="1" parent="1" source="box_15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_16" value="&lt;b&gt;Device / Reconcile&lt;/b&gt;&lt;br&gt;[Boot + Self-test OK]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_35" edge="1" parent="1" source="box_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.62;exitY=1.0;exitDx=0;exitDy=0;entryX=0.15;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_19" value="&lt;b&gt;Server&lt;/b&gt;&lt;br&gt;[ABORTED / INCOMPATIBLE]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="287" y="305" />
+              <mxPoint x="521" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_36" edge="1" parent="1" source="box_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.85;exitY=1.0;exitDx=0;exitDy=0;entryX=0.14;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_20" value="&lt;b&gt;Timeout Sweeper&lt;/b&gt;&lt;br&gt;[Quá deadlineAt · No retry]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="225" />
+              <mxPoint x="840" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_37" edge="1" parent="1" source="box_13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_19" value="&lt;b&gt;Device /result&lt;/b&gt;&lt;br&gt;[Lỗi mạng / SHA-256]&lt;br&gt;(Nhả slot)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_38" edge="1" parent="1" source="box_13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.85;exitY=1.0;exitDx=0;exitDy=0;entryX=0.35;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_20" value="&lt;b&gt;Sweeper&lt;/b&gt;&lt;br&gt;[&gt;15m · Nhả slot]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="644" y="305" />
+              <mxPoint x="876" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" edge="1" parent="1" source="box_14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_19" value="&lt;b&gt;Device /result&lt;/b&gt;&lt;br&gt;[Lỗi ghi Flash]">
+          <mxGeometry relative="1" x="-0.0501" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="158" />
+              <mxPoint x="800" y="350" />
+              <mxPoint x="643.8" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_40" edge="1" parent="1" source="box_14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.55;exitY=1.0;exitDx=0;exitDy=0;entryX=0.55;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_20" value="&lt;b&gt;Sweeper&lt;/b&gt;&lt;br&gt;[&gt;10m im lặng]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_41" edge="1" parent="1" source="box_15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_21" value="&lt;b&gt;Watchdog / Device&lt;/b&gt;&lt;br&gt;[3x boot-loop → Bank A]&lt;br&gt;(No auto-retry)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_42" edge="1" parent="1" source="box_15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.18;exitY=1.0;exitDx=0;exitDy=0;entryX=0.85;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_20" value="&lt;b&gt;Sweeper&lt;/b&gt;&lt;br&gt;[&gt;5m sau reboot]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1166" y="305" />
+              <mxPoint x="964" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_43" edge="1" parent="1" source="box_19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.35;entryY=1.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_12" value="&lt;b&gt;Server Retry&lt;/b&gt;&lt;br&gt;[attempt &amp;lt; 3 · 1m→5m→15m]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="243" y="453" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_44" edge="1" parent="1" source="box_20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.18;exitY=1.0;exitDx=0;exitDy=0;entryX=0.14;entryY=1.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_12" value="&lt;b&gt;Server Retry&lt;/b&gt;&lt;br&gt;[attempt &amp;lt; 3 · 1m→5m→15m]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="846.5" y="590" />
+              <mxPoint x="208.1" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_45" edge="1" parent="1" source="box_20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_21" value="&lt;b&gt;Late Report&lt;/b&gt;&lt;br&gt;[Watchdog → Bank A]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_46" edge="1" parent="1" source="box_20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.85;exitY=1.0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="box_16" value="&lt;b&gt;Server Reconcile&lt;/b&gt;&lt;br&gt;[Check-in muộn bản đích]">
+          <mxGeometry relative="1" x="0.065" as="geometry">
+            <Array as="points">
+              <mxPoint x="963.8" y="555" />
+              <mxPoint x="1480" y="555" />
+              <mxPoint x="1480" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_47" edge="1" parent="1" source="box_19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="fin_22" value="&lt;b&gt;Hết lượt (3)&lt;/b&gt;&lt;br&gt;/ ABORTED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_48" edge="1" parent="1" source="box_20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="fin_24" value="&lt;b&gt;Hết lượt (3)&lt;/b&gt;&lt;br&gt;/ DEADLINE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_49" edge="1" parent="1" source="box_21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;" target="fin_26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0DPGWqED6oZhbGHIK-AY-1" edge="1" parent="1" source="box_16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=5;exitX=0.685;exitY=1.089;exitDx=0;exitDy=0;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=9;fontColor=#000000;labelBackgroundColor=#ffffff;exitPerimeter=0;" target="fin_in_18" value="">
+          <mxGeometry relative="1" x="0.2829" as="geometry">
+            <Array as="points">
+              <mxPoint x="1537.8" y="158.6" />
+              <mxPoint x="1540" y="158.6" />
+              <mxPoint x="1540" y="263" />
+            </Array>
+            <mxPoint x="1510" y="158" as="sourcePoint" />
+            <mxPoint x="1510" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fin_in_18" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="1530" y="276" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

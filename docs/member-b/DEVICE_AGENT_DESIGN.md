@@ -259,14 +259,27 @@ Báo trùng → `message = "duplicate"`, `data.duplicate = true`, `data.status` 
 | Q9 — timeout 15'/10'/5', backoff 1'/5'/15' | Mục 3.2 |
 | Xác thực `HMAC-SHA256(serialNo + timestamp + nonce)` | Mục 1, 6.1 |
 
-### 7.2. Còn mở / đề xuất
+### 7.2. Đã đối chiếu & đóng toàn bộ điểm mở liên thành viên (Cross-Review A · B · C · D)
 
-| # | Nội dung | Cần chốt với | Đề xuất của B |
-| :--- | :--- | :--- | :--- |
-| 1 | Bổ sung bảng `device_credentials(deviceId, secret)` vào ERD | **A** | Thêm, tách khỏi `devices` để API quản trị không lộ secret |
-| 2 | Q5 liệt kê cả `DOWNLOADED` và `INSTALLING`; sơ đồ `sequence_campaign_rollout` của C (bước 13) ghi `stage=INSTALLING` → trả token tải | **C** | Code chấp nhận **cả hai**: task đang `DOWNLOADING` nhận `DOWNLOADED` hoặc `INSTALLING` đều chuyển sang `INSTALLING` và trả slot; `INSTALLING` gửi sau đó chỉ là heartbeat. Đề nghị C ghi `stage=DOWNLOADED/INSTALLING` ở bước 13 cho khớp Q5 |
-| 2b | Bước 14 sơ đồ của C: Campaign Worker "kiểm tra Timeout" | **C** | Timeout task do worker quét `lastHeartbeatAt` của B đảm nhận (`sweeper.py`); Campaign Worker của C chỉ đọc kết quả để tính FailureRate, tránh 2 worker cùng sửa 1 task |
-| 3 | Chữ ký HMAC ký thêm `METHOD`, `PATH`, `SHA256(body)` ngoài `serialNo + timestamp + nonce` | **D** | Giữ, để body báo cáo không bị sửa trên đường truyền; ghi rõ vào spec |
-| 4 | Campaign `ABORTED` thì task `PENDING` xử lý ra sao (enum không có `CANCELLED`) | **A, C** | Thêm `CANCELLED`; trong lúc chưa chốt, check-in trả `NO_TASK` cho task thuộc campaign không `RUNNING` |
-| 5 | Khung giờ bảo trì (#14) chạy trong check-in: spec ghi `maintenanceWindow` (chuỗi), file phân công ghi `maintenanceWindowStart/End` | **A, C** | Chốt 1 dạng rồi C bổ sung điều kiện trả `NO_TASK` vào check-in |
-| 6 | Cạnh `PENDING → TIMEOUT` (Q7) và `TIMEOUT → SUCCESS` (đối soát) chưa có trên sơ đồ trạng thái trong spec | **Cả nhóm** | Bổ sung vào `device_state_machine.drawio` |
+| # | Nội dung | Đối tác | Quyết định thống nhất toàn nhóm |
+| :--- | :--- | :---: | :--- |
+| 1 | Lưu trữ khóa thiết bị `device_credentials(deviceId, secret)` | **A, D** | Tách kho khóa riêng / KMS độc lập khỏi bảng `devices` (đã ghi chú trong `diagrams/erd.dbml` & `Spec §2.1`) để API quản trị không lộ secret. |
+| 2 | Chuẩn hóa `stage = DOWNLOADED` / `INSTALLING` trả slot tải (Q5, Q6) | **C** | Chấp nhận cả hai khi chuyển `DOWNLOADING → INSTALLING` và trả ngay 1 slot `sem:campaign:{id}`. |
+| 2b | Tách trách nhiệm 2 Background Worker | **C** | `Timeout Sweeper` (B) quét `lastHeartbeatAt` & `deadlineAt`; `Campaign Worker` (C) chỉ đọc trạng thái cuối để tính `FailureRate` / `SuccessRate`. |
+| 3 | Chữ ký HMAC 6 thành phần (`+ METHOD + PATH + SHA256(body)`) | **D** | Chốt giữ chính thức trên toàn hệ thống (`Spec §1`, `Team Role §1`, `Slide 11 & 12`). |
+| 4 | Xử lý task `PENDING` khi Campaign `ABORTED` | **A, C** | Chuyển hàng loạt task `PENDING` chưa bắt đầu sang `FAILED` (`errorCode = 'CAMPAIGN_ABORTED'`, không retry) để giải phóng `uq_active_device_task` mà không thêm enum mới. |
+| 5 | Khung giờ bảo trì (#14) | **A, C** | Dùng `device_groups.timezone` + `maintenanceWindow` (`"HH:MM-HH:MM"`), ngoài khung giờ trả `NO_TASK` (trừ khi bật `bypassMaintenanceWindow = true`). |
+| 6 | Bổ sung đầy đủ cạnh chuyển trạng thái | **Cả nhóm** | Đã cập nhật vào `diagrams/device_state_machine.mmd` (`PENDING → TIMEOUT`, `PENDING → FAILED`, `TIMEOUT → SUCCESS/ROLLED_BACK`). |
+
+---
+
+## 8. BẢNG TÌNH HUỐNG LỖI TỔNG HỢP CHO SLIDE 9 (HỢP NHẤT B · C · D)
+
+| # | Tình huống lỗi | Điều gì xảy ra? | Phát hiện thế nào? | Khôi phục / Bảo vệ tự động ra sao? |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Mất kết nối giữa lúc tải firmware** *(B)* | Đường truyền khách hàng rớt mạng khi đang tải file 50 MB từ CDN. | Thiết bị bắt lỗi socket / HTTP timeout, gửi `stage = FAILED` (`ERR_DOWNLOAD_INTERRUPTED`). | **Trả ngay slot tải** `sem:campaign:{id}`; nếu `attemptCount < 3` chuyển về `PENDING` chờ retry theo backoff `1' → 5' → 15'`; Bank A vẫn chạy bình thường. |
+| **2** | **Thiết bị im lặng / mất điện giữa chừng** *(B)* | Rút điện lúc đang tải, ghi flash hoặc sau khi reboot không gọi lại server. | **Timeout Sweeper** quét `lastHeartbeatAt` vượt ngưỡng **15' (tải) / 10' (cài) / 5' (verify)**. | Đánh dấu `TIMEOUT` (trả slot nếu ở bước tải), tự động xếp lịch retry tối đa 3 lần; nếu mất điện lúc ghi Bank B thì khi có điện lại Bootloader vẫn chạy Bank A nguyên vẹn. |
+| **3** | **Sai mã băm SHA-256 / Lỗi ghi Flash** *(B)* | Gói tin tải về bị hỏng bit hoặc lỗi sector trên phân vùng phụ Bank B. | Agent đối chiếu `SHA-256(file) != checksum` trước khi flash hoặc kiểm tra mã lỗi MTD write. | Hủy ngay file hỏng **trước khi chạm vào Bootloader**, báo `FAILED` (`ERR_CHECKSUM_MISMATCH`), thử tải lại tối đa 3 lần. |
+| **4** | **Boot-loop / Mất kết nối WAN sau cập nhật** *(B)* | Firmware mới trên Bank B bị `Kernel panic` khởi động lại liên tục hoặc không lên mạng WAN. | **Hardware Watchdog** đếm `boot_try == 3` (hoặc self-test WAN thất bại). | Bootloader **tự động chuyển cờ boot về Bank A** khôi phục Internet trong vài phút, gửi `ROLLED_BACK` (`ERR_WATCHDOG_BOOT_TIMEOUT`) — **cấm retry tự động**. |
+| **5** | **Xung đột 2 chiến dịch & Tỷ lệ lỗi vượt ngưỡng** *(C)* | 2 Operator cùng Start trên 1 nhóm máy, hoặc lô firmware mới gây lỗi hàng loạt trên Wave. | **Redis Lock + Partial Unique Index** bắt xung đột tức thì; **Campaign Worker** (30s) phát hiện `FailureRate > Threshold` khi `N ≥ 50`. | Chặn chiến dịch trùng bằng `409 Conflict`; **Auto-Pause cơ học** (độc lập AI) chuyển ngay Campaign sang `PAUSED`, ngừng giao task mới và cảnh báo khẩn cho Operator. |
+| **6** | **Lỗi ngầm phát hiện sau khi chiến dịch đã `COMPLETED`** *(D — #13)* | Rò bộ nhớ PPPoE sau 72h uptime hoặc lỗ hổng CVE mới phát hiện trên bản đã chạy xong 100%. | Giám sát NOC của ISP / phản hồi hậu kiểm sau triển khai. | `ADMIN` gọi `/deprecate` khóa vĩnh viễn bản lỗi; `OPERATOR` mở **Rollback Campaign** tra ngược `device_firmware_histories` đưa từng máy đang chạy bản lỗi về đúng bản `APPROVED` ổn định liền trước (qua Canary 1% + giới hạn slot tải). |

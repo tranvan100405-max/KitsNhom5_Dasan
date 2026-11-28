@@ -1,9 +1,21 @@
 <mxfile host="app.diagrams.net" agent="Antigravity">
   <diagram id="seq-campaign-rollout" name="Sequence - Campaign Rollout">
-    <mxGraphModel dx="2189" dy="1264" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1966" pageHeight="1303" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="3668" dy="825" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2240" pageHeight="1303" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="phase_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=1;align=left;spacingLeft=8;" value="1. BẮT ĐẦU (Start)&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px;&quot;&gt;Tạo DRAFT, Lock(groupId) &amp;amp; lọc máy APPROVED&lt;/span&gt;" vertex="1">
+          <mxGeometry height="255" width="215" x="-195" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="phase_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=1;align=left;spacingLeft=8;" value="2. CÁC ĐỢT (Waves)&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px;&quot;&gt;W1 1% (Lab/HW Rev, trừ VIP) → W2 10% (1-2 Region, trừ VIP) → W3 50% → W4 100% (+VIP)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="132" width="215" x="-195" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="phase_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=1;align=left;spacingLeft=8;" value="3. BÁO DANH (Check-in)&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px;&quot;&gt;Pull 300s ± Jitter, check Window &amp;amp; giữ 1 slot (max 500)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="338" width="215" x="-195" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="phase_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=1;align=left;spacingLeft=8;" value="4. KẾT QUẢ (Result &amp;amp; Gate)&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px;&quot;&gt;Nhả slot sớm, đánh giá ≥95%+Soak mở Wave kế hoặc Auto-Pause&lt;/span&gt;" vertex="1">
+          <mxGeometry height="365" width="215" x="-195" y="872" as="geometry" />
+        </mxCell>
         <mxCell id="ll_11" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="90" y="90" as="sourcePoint" />
@@ -277,6 +289,24 @@
         </mxCell>
         <mxCell id="num_68" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="19" vertex="1">
           <mxGeometry height="18" width="18" x="1551" y="1184" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-1" parent="1" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2216.5%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2213%22%20r%3D%224.8%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M8.5%2029%20C10%2021.5%2C%2026%2021.5%2C%2027.5%2029%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;spacingTop=4;" value="Operator" vertex="1">
+          <mxGeometry height="36" width="36" x="72" y="1237" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-2" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Admin API / Campaign Service" vertex="1">
+          <mxGeometry height="42" width="225" x="480" y="1237" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-3" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="&amp;nbsp;Database" vertex="1">
+          <mxGeometry height="42" width="175" x="976" y="1237" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-4" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Redis (Locks &amp; Semaphore)" vertex="1">
+          <mxGeometry height="42" width="205" x="1199" y="1237" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-5" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Campaign Worker / Scheduler" vertex="1">
+          <mxGeometry height="42" width="218" x="1451" y="1237" as="geometry" />
+        </mxCell>
+        <mxCell id="y5iBrJhcYKBpfE9oxzPj-6" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Device Agent (100k ONTs)" vertex="1">
+          <mxGeometry height="42" width="198" x="1713" y="1237" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

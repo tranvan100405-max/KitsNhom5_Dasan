@@ -1,0 +1,96 @@
+flowchart LR
+    %% =====================================================================
+    %% UML ACTIVITY DIAGRAM: WAVE EXECUTION SYSTEM (CAMPAIGN LIFECYCLE)
+    %% Tương thích: Mermaid Live Editor, GitHub Markdown & Draw.io Mermaid
+    %% =====================================================================
+
+    INIT(( ))
+    DRAFT("DRAFT\n(Bản nháp)")
+    DEC_START{"Chế độ\nkích hoạt?"}
+    SCHEDULED("SCHEDULED\n(Đã lên lịch)")
+    DEC_SCHED{"Đến giờ\nscheduledAt?"}
+
+    subgraph RUNNING ["RUNNING (Đang triển khai) — Quy trình thực thi tuần tự 4 Wave"]
+        direction LR
+        W_INIT(( ))
+        W1("Wave 1 (1%)")
+        W2("Wave 2 (10%)")
+        W3("Wave 3 (50%)")
+        W4("Wave 4 (100%)")
+
+        W_INIT --> W1
+        W1 -->|"System Worker\n[>= 95%]"| W2
+        W2 -->|"System Worker\n[>= 95% + Soak]"| W3
+        W3 -->|"System Worker\n[>= 95% + Soak]"| W4
+    end
+
+    DEC_AP{"Kiểm tra\nFailureRate?"}
+    PAUSED("PAUSED\n(Tạm dừng)")
+    DEC_PAUSED{"Kết quả\nkiểm tra?"}
+
+    COMPLETED("COMPLETED\n(Hoàn thành · Terminal)")
+    END_OK((( )))
+
+    ABORTED("ABORTED\n(Đã hủy khẩn cấp · Terminal)")
+    END_ABORT((( )))
+
+    NOTE["QUY TẮC BẢO VỆ CHUYỂN TRẠNG THÁI:\n1. Chỉ cho phép chuyển theo mũi tên hợp lệ (Trái phép -> HTTP 409 Conflict).\n2. COMPLETED và ABORTED là Terminal States, không được quay lại RUNNING.\n3. Khi ở PAUSED hoặc ABORTED: API Check-in trả về NO_TASK cho thiết bị mới."]
+
+    %% --- Luồng khởi tạo & Lập lịch ---
+    INIT -->|"Operator: Tạo mới"| DRAFT
+    DRAFT --> DEC_START
+    DEC_START -->|"Operator: Start trực tiếp\n[Chọn chạy ngay]"| W1
+    DEC_START -->|"Operator: Hẹn giờ chạy\n[Thiết lập scheduledAt]"| SCHEDULED
+    SCHEDULED -.->|"Operator: Hủy lịch hẹn\n[Trước thời điểm scheduledAt]"| DRAFT
+    SCHEDULED -->|"Chờ đến lịch"| DEC_SCHED
+    DEC_SCHED -->|"System Scheduler: Kích hoạt\n[Đến thời điểm scheduledAt]"| W1
+
+    %% --- Luồng hoàn thành tự nhiên (Main Terminal Flow) ---
+    W4 ==>|"System Worker: Xác nhận hoàn tất\n[Wave 4 COMPLETED: Hết task HOẶC quá deadlineAt]"| COMPLETED
+    COMPLETED ==> END_OK
+
+    %% --- Luồng ngoại lệ & Tạm dừng (Auto-Pause vs Operator Pause tách biệt) ---
+    RUNNING -.->|"Auto-Pause Worker: Giám sát"| DEC_AP
+    DEC_AP -->|"Auto-Pause Worker: Tự động Pause\n[FailureRate > Threshold]"| PAUSED
+    DEC_AP -.->|"[FailureRate <= Threshold]"| RUNNING
+    RUNNING -.->|"Operator: Chủ động Pause\n[Yêu cầu tạm dừng thủ công]"| PAUSED
+
+    %% --- Luồng khôi phục (Resume) hoặc Dừng hẳn từ PAUSED ---
+    PAUSED --> DEC_PAUSED
+    DEC_PAUSED -->|"Operator: Resume\n[Đã kiểm tra & hợp lệ]"| RUNNING
+    DEC_PAUSED -->|"Operator: Abort\n[Dừng hẳn]"| ABORTED
+
+    %% --- Luồng hủy khẩn cấp trực tiếp từ RUNNING ---
+    RUNNING -->|"Operator: Abort\n[Hủy khẩn cấp]"| ABORTED
+    ABORTED ==> END_ABORT
+
+    %% --- Liên kết Note quy tắc bảo vệ ---
+    NOTE -.- RUNNING
+
+    %% --- Định dạng màu sắc chuẩn UML chuyên nghiệp ---
+    classDef initialNode fill:#102027,stroke:#102027,color:#FFFFFF
+    classDef finalOk fill:#1B5E20,stroke:#1B5E20,stroke-width:3px,color:#FFFFFF
+    classDef finalAbort fill:#B71C1C,stroke:#B71C1C,stroke-width:3px,color:#FFFFFF
+    classDef stateInit fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1,font-weight:bold
+    classDef stateSched fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92,font-weight:bold
+    classDef stateWave fill:#FFFFFF,stroke:#2E7D32,stroke-width:2px,color:#1B5E20,font-weight:bold
+    classDef stateWaveFinal fill:#C8E6C9,stroke:#1B5E20,stroke-width:2px,color:#1B5E20,font-weight:bold
+    classDef statePaused fill:#FFF8E1,stroke:#F57F17,stroke-width:2px,color:#E65100,font-weight:bold
+    classDef stateDone fill:#C8E6C9,stroke:#1B5E20,stroke-width:2.5px,color:#1B5E20,font-weight:bold
+    classDef stateAborted fill:#FFCDD2,stroke:#B71C1C,stroke-width:2.5px,color:#B71C1C,font-weight:bold
+    classDef decision fill:#FFFDE7,stroke:#F57F17,stroke-width:2px,color:#212121,font-weight:bold
+    classDef noteBox fill:#FFFDE7,stroke:#F9A825,stroke-width:1.5px,stroke-dasharray:5 3,color:#212121,text-align:left
+
+    class INIT,W_INIT initialNode
+    class END_OK finalOk
+    class END_ABORT finalAbort
+    class DRAFT stateInit
+    class SCHEDULED stateSched
+    class W1,W2,W3 stateWave
+    class W4 stateWaveFinal
+    class PAUSED statePaused
+    class COMPLETED stateDone
+    class ABORTED stateAborted
+    class DEC_START,DEC_SCHED,DEC_AP,DEC_PAUSED decision
+    class NOTE noteBox
+    style RUNNING fill:#F1F8E9,stroke:#2E7D32,stroke-width:2.2px,color:#1B5E20
