@@ -14,3 +14,7 @@ __pycache__/
 # Test của prototype (không đưa lên repo)
 prototype/tests/
 prototype/pytest.ini
+
+# File tạm Office & bản nén dự phòng local
+~$*
+*.zip

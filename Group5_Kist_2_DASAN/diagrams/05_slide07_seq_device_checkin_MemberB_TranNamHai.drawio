@@ -1,0 +1,254 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="seq-device-checkin" name="Sequence - Device Check-in and Update">
+    <mxGraphModel dx="4295" dy="1423" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1832" pageHeight="1137" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ll_11" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="72" as="sourcePoint" />
+            <mxPoint x="90" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="part_12" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Device Agent (Bank A/B)" vertex="1">
+          <mxGeometry height="42" width="191" x="-5" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_13" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="772" y="72" as="sourcePoint" />
+            <mxPoint x="772" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="part_14" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Device Ingestion API (mTLS/HMAC)" vertex="1">
+          <mxGeometry height="42" width="252" x="646" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_15" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1187" y="72" as="sourcePoint" />
+            <mxPoint x="1187" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="part_16" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Redis (lastCheckIn &amp; Semaphore)" vertex="1">
+          <mxGeometry height="42" width="245" x="1065" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_17" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1441" y="72" as="sourcePoint" />
+            <mxPoint x="1441" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="part_18" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="PostgreSQL Database" vertex="1">
+          <mxGeometry height="42" width="175" x="1354" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_19" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1675" y="72" as="sourcePoint" />
+            <mxPoint x="1675" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="part_20" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Object Storage + CDN (S3)" vertex="1">
+          <mxGeometry height="42" width="205" x="1573" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="frame_21" parent="1" style="shape=umlFrame;whiteSpace=nowrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;width=385;height=24;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;" value="alt [Có task hợp lệ &amp; Xin được Token từ sem:campaign:{id}]" vertex="1">
+          <mxGeometry height="204" width="1411" x="60" y="307" as="geometry" />
+        </mxCell>
+        <mxCell id="div_22" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="433" as="sourcePoint" />
+            <mxPoint x="1471" y="433" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="else_lbl_23" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;" value="[Không có task / Ngoài khung bảo trì / Hết slot tải]" vertex="1">
+          <mxGeometry height="20" width="342" x="68" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="frame_24" parent="1" style="shape=umlFrame;whiteSpace=nowrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;width=342;height=24;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;" value="loop [Pull Check-in mỗi 5 phút ± 30s Random Jitter]" vertex="1">
+          <mxGeometry height="394" width="1441" x="45" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="frame_25" parent="1" style="shape=umlFrame;whiteSpace=nowrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;width=509;height=24;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;" value="alt [Chuyển trạng thái hợp lệ (Idempotent theo taskId + attemptCount + stage)]" vertex="1">
+          <mxGeometry height="248" width="1431" x="50" y="819" as="geometry" />
+        </mxCell>
+        <mxCell id="div_26" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#000000;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="989" as="sourcePoint" />
+            <mxPoint x="1481" y="989" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="else_lbl_27" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;" value="[Kết quả gửi lặp lại (Duplicate request)]" vertex="1">
+          <mxGeometry height="20" width="274" x="58" y="992" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_28" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="POST /api/device-agent/check-in (serialNo, currentVersionCode, HMAC)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="99" y="177" as="sourcePoint" />
+            <mxPoint x="772" y="177" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_29" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry height="18" width="18" x="81" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_30" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="Ghi tạm lastCheckInAt (Worker gom batch ghi DB mỗi 30-60s)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="221" as="sourcePoint" />
+            <mxPoint x="1187" y="221" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_31" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="2" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_32" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="Tìm task PENDING/active (kiểm tra maintenanceWindow &amp; Idempotency)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="265" as="sourcePoint" />
+            <mxPoint x="1441" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_33" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="3" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_34" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="Update task = DOWNLOADING (hoặc trả lại task đang chạy nếu check-in lặp)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="351" as="sourcePoint" />
+            <mxPoint x="1441" y="351" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_35" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="4" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_36" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;dashed=1;dashPattern=5 4;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="200 OK (taskId, Pre-signed URL TTL&gt;=15p, Checksum SHA-256)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="763" y="395" as="sourcePoint" />
+            <mxPoint x="90" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_37" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="5" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_38" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;dashed=1;dashPattern=5 4;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="200 OK (&quot;NO_TASK&quot;)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="763" y="471" as="sourcePoint" />
+            <mxPoint x="90" y="471" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_39" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="6" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_40" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="GET [Pre-signed URL] (Tải trực tiếp ~50MB qua CDN, hỗ trợ HTTP Range resume)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="99" y="547" as="sourcePoint" />
+            <mxPoint x="1675" y="547" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_41" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="7" vertex="1">
+          <mxGeometry height="18" width="18" x="81" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="self_42" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;whiteSpace=nowrap;" value="Verify SHA-256 &amp; ghi vào Bank B (Bank A giữ nguyên bản cũ)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+            <Array as="points">
+              <mxPoint x="145" y="591" />
+              <mxPoint x="145" y="615" />
+            </Array>
+            <mxPoint x="99" y="591" as="sourcePoint" />
+            <mxPoint x="90" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_43" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="8" vertex="1">
+          <mxGeometry height="18" width="18" x="81" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_44" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="POST /api/device-agent/tasks/{taskId}/result (stage=INSTALLING)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="99" y="645" as="sourcePoint" />
+            <mxPoint x="772" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_45" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="9" vertex="1">
+          <mxGeometry height="18" width="18" x="81" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_46" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="Trả 1 Token tải về sem:campaign:{id}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="689" as="sourcePoint" />
+            <mxPoint x="1187" y="689" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_47" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="10" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_49" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="POST /api/device-agent/tasks/{taskId}/result (stage=VERIFYING, status=SUCCESS | FAILED | ROLLED_BACK)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="99" y="777" as="sourcePoint" />
+            <mxPoint x="772" y="777" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_50" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="11" vertex="1">
+          <mxGeometry height="18" width="18" x="81" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_51" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="Update device_tasks WHERE status = [expected]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="863" as="sourcePoint" />
+            <mxPoint x="1441" y="863" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_52" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="12" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="854" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_53" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="[Nếu SUCCESS] Update devices.currentFirmwareId, activePartition=B + Insert histories">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="781" y="907" as="sourcePoint" />
+            <mxPoint x="1441" y="907" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_54" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="13" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="898" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_55" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;dashed=1;dashPattern=5 4;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="200 OK (Cập nhật thành công)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="763" y="951" as="sourcePoint" />
+            <mxPoint x="90" y="951" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_56" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="14" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="942" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_57" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=5;dashed=1;dashPattern=5 4;html=1;strokeWidth=1;strokeColor=#000000;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=11;fontStyle=0;fontColor=#000000;align=center;verticalAlign=bottom;labelBackgroundColor=none;whiteSpace=nowrap;" value="200 OK (Trả lại trạng thái hiện tại, không tăng biến đếm)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="763" y="1027" as="sourcePoint" />
+            <mxPoint x="90" y="1027" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num_58" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=10;fontStyle=1;" value="15" vertex="1">
+          <mxGeometry height="18" width="18" x="763" y="1018" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-family: &amp;quot;Segoe UI&amp;quot;, Helvetica, Arial, sans-serif; font-size: 11px; white-space: nowrap;&quot;&gt;Reboot vào Bank B &amp;amp; Self-test (Boot-loop 3 lần -&amp;gt; Watchdog tự rollback về Bank A)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="420" x="180" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-4" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Device Agent (Bank A/B)" vertex="1">
+          <mxGeometry height="42" width="191" x="-5" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-5" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Device Ingestion API (mTLS/HMAC)" vertex="1">
+          <mxGeometry height="42" width="252" x="646" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-6" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Redis (lastCheckIn &amp; Semaphore)" vertex="1">
+          <mxGeometry height="42" width="245" x="1065" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-7" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="PostgreSQL Database" vertex="1">
+          <mxGeometry height="42" width="175" x="1354" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="HjORWn7NosDi1nQxBjkX-8" parent="1" style="rounded=1;arcSize=10;whiteSpace=nowrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Segoe UI,Helvetica,Arial,sans-serif;fontSize=12;fontStyle=1;fontColor=#000000;" value="Object Storage + CDN (S3)" vertex="1">
+          <mxGeometry height="42" width="205" x="1573" y="1080" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
