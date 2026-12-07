@@ -611,7 +611,7 @@ class CosmicSlide:
             )
 
     def draw_release_sequence(self, x: float, y: float, w: float, h: float) -> None:
-        """Sơ đồ tuần tự khái quát Slide 6: 1. Tải lên (DEV) -> 2. Phê duyệt (QA) -> 3. Thu hồi (ADMIN)."""
+        """Generalized Sequence Diagram for Slide 6: 1. Upload (DEV) -> 2. Approve (QA) -> 3. Deprecate (ADMIN)."""
         lifelines = [
             ("Developer", x + 1.66, 0.88, C_CYAN),
             ("QA / Admin", x + 2.92, 0.98, C_PURPLE),
@@ -620,44 +620,33 @@ class CosmicSlide:
             ("PostgreSQL", x + 6.80, 0.96, C_MINT),
         ]
         bands = [
-            ("1. TẢI LÊN", "Upload · DEV", y + 0.74, 1.88, C_CYAN),
-            ("2. PHÊ DUYỆT", "Four-Eyes · QA", y + 2.68, 1.92, C_PURPLE),
-            ("3. THU HỒI", "Opt · ADMIN", y + 4.66, 1.16, C_CORAL),
+            ("1. UPLOAD", "Upload · DEV", y + 0.74, 1.88, C_CYAN),
+            ("2. APPROVE", "Four-Eyes · QA", y + 2.68, 1.92, C_PURPLE),
+            ("3. DEPRECATE", "Opt · ADMIN", y + 4.66, 1.16, C_CORAL),
         ]
         msgs = [
             # Phase 1: Upload
             (0, 2, y + 1.08, "1. POST /api/firmware (file .bin + metadata + SHA-256)", False, C_CYAN, 3.85),
-            (2, 3, y + 1.53, "2. Check SHA-256 & versionCode → Lưu S3 lấy fileUrl", False, "60A5FA", 3.80),
+            (2, 3, y + 1.53, "2. Verify SHA-256 & versionCode → Store S3 (fileUrl)", False, "60A5FA", 3.80),
             (2, 4, y + 1.98, "3. INSERT status = UPLOADED (uploadedBy) + audit_logs", False, C_MINT, 3.85),
-            (2, 0, y + 2.43, "4. 201 Created (Chờ QA duyệt | Lỗi: 400 / 409)", True, C_CYAN, 3.55),
+            (2, 0, y + 2.43, "4. 201 Created (Awaiting QA | Errors: 400 / 409)", True, C_CYAN, 3.55),
             # Phase 2: Four-Eyes Approval
             (1, 2, y + 3.03, "5. [QA] PATCH /api/firmware/{id}/approve", False, C_PURPLE, 3.20),
             (2, 1, y + 3.48, "6. [QA == uploadedBy] 403 FOUR_EYES_VIOLATION + audit", True, C_CORAL, 4.05),
             (2, 4, y + 3.93, "7. [QA ≠ uploadedBy] UPDATE APPROVED (DB CHECK) + audit", False, C_MINT, 4.20),
-            (2, 1, y + 4.38, "8. 200 OK (Sẵn sàng cho Campaign sau check Q8)", True, C_MINT, 3.65),
+            (2, 1, y + 4.38, "8. 200 OK (Ready for Campaigns after Q8 check)", True, C_MINT, 3.65),
             # Phase 3: Deprecate (Optional)
-            (1, 2, y + 5.04, "9. [ADMIN] PATCH /deprecate → API ghi DEPRECATED + audit", False, C_CORAL, 4.25),
-            (2, 1, y + 5.54, "10. 200 OK (Khóa không cho chọn ở Campaign mới)", True, C_AMBER, 3.65),
+            (1, 2, y + 5.04, "9. [ADMIN] PATCH /deprecate → API sets DEPRECATED + audit", False, C_CORAL, 4.25),
+            (2, 1, y + 5.54, "10. 200 OK (Blocked from new Campaign selection)", True, C_AMBER, 3.65),
         ]
         self._draw_sequence_diagram(
             x, y, w, h,
-            "SEQUENCE: 1. TẢI LÊN (DEVELOPER)  →  2. PHÊ DUYỆT (QA)  →  3. THU HỒI (ADMIN)",
+            "SEQUENCE: 1. UPLOAD (DEVELOPER)  →  2. APPROVE (QA)  →  3. DEPRECATE (ADMIN)",
             lifelines, bands, msgs, accent=C_CYAN,
         )
 
     def draw_campaign_sequence(self, x: float, y: float, w: float, h: float) -> None:
-        """Sơ đồ tuần tự 4 giai đoạn trên Slide 7: 1. Bắt đầu -> 2. Các đợt -> 3. Báo danh -> 4. Kết quả."""
-        self.add_shape(
-            x, y, w, h, geom="roundRect", adj=2800,
-            grad_stops=[(0, C_GLASS_TOP, 68), (100, C_GLASS_BOT, 58)],
-            line_hex=C_CYAN, line_pt=1.3, line_alpha=85, glow_hex=C_CYAN,
-        )
-        self.add_rich_box(
-            x + 0.12, y + 0.05, w - 0.24, 0.25,
-            [[("SEQUENCE: 1. BẮT ĐẦU  →  2. CÁC ĐỢT  →  3. BÁO DANH  →  4. KẾT QUẢ", 8.8, C_CYAN, True)]],
-            align="ctr", valign="ctr", pad_in=0.01, spc_after_pt=0,
-        )
-
+        """4-phase Sequence Diagram for Slide 7: 1. Start -> 2. Waves -> 3. Check-in -> 4. Result."""
         lifelines = [
             ("Operator", x + 1.68, 0.88, C_AMBER),
             ("Campaign API", x + 3.00, 1.12, C_CYAN),
@@ -665,96 +654,33 @@ class CosmicSlide:
             ("Device + CDN", x + 5.76, 1.12, C_MINT),
             ("Wave Worker", x + 7.08, 1.04, C_PURPLE),
         ]
-        hdr_y = y + 0.34
-        hdr_h = 0.32
-        line_top = hdr_y + hdr_h
-        line_bot = y + h - 0.10
-
-        # Vẽ 4 dải giai đoạn ngang từ trên xuống dưới đúng thứ tự yêu cầu
         bands = [
-            ("1. BẮT ĐẦU", "Create & Start", y + 0.74, 1.04, C_CYAN),
-            ("2. CÁC ĐỢT", "Canary 1→100%", y + 1.84, 1.04, "60A5FA"),
-            ("3. BÁO DANH", "Pull 300s ± Jitter", y + 2.94, 1.38, C_AMBER),
-            ("4. KẾT QUẢ", "Promote / Pause", y + 4.38, 1.48, C_MINT),
+            ("1. START", "Create & Start", y + 0.74, 1.04, C_CYAN),
+            ("2. WAVES", "Canary 1→100%", y + 1.84, 1.04, "60A5FA"),
+            ("3. CHECK-IN", "Pull 300s ± Jitter", y + 2.94, 1.38, C_AMBER),
+            ("4. RESULT", "Promote / Pause", y + 4.38, 1.48, C_MINT),
         ]
-        for b_title, b_sub, by, bh, b_col in bands:
-            self.add_shape(
-                x + 0.08, by, w - 0.16, bh, geom="roundRect", adj=2500,
-                fill_hex=b_col, fill_alpha=9, line_hex=b_col, line_pt=0.75, line_alpha=42,
-            )
-            self.add_rich_box(
-                x + 0.12, by + 0.06, 1.08, bh - 0.12,
-                [
-                    [(b_title, 7.6, b_col, True, "Segoe UI Black")],
-                    [(b_sub, 6.5, C_ICE, False, "Segoe UI")],
-                ],
-                align="ctr", valign="ctr", pad_in=0.02, line_spc_pct=108, spc_after_pt=1.0,
-                fill_hex="0D1446", fill_alpha=88, line_hex=b_col, line_pt=0.9, geom="roundRect", adj=8000,
-            )
-
-        # Vẽ hộp Participant & đường Lifeline dọc
-        for name, cx, bw, col in lifelines:
-            self.add_shape(cx - 0.008, line_top, 0.016, line_bot - line_top, fill_hex=col, fill_alpha=34)
-            self.add_rich_box(
-                cx - bw / 2, hdr_y, bw, hdr_h,
-                [[(name, 7.5, C_WHITE, True)]],
-                align="ctr", valign="ctr", pad_in=0.01, spc_after_pt=0,
-                fill_hex="131C5E", fill_alpha=94, line_hex=col, line_pt=1.15, geom="roundRect", adj=12000,
-            )
-
-        # Vẽ 10 thông điệp tuần tự có đánh số qua 4 giai đoạn
         msgs = [
-            # Phase 1: Bắt đầu
-            (0, 1, y + 1.11, "1. POST /campaigns → API lưu DRAFT + 4 campaign_waves", False, C_CYAN, 3.70),
-            (0, 1, y + 1.57, "2. PATCH /start → API giữ Lock(groupId) & lọc máy", False, C_CYAN, 3.60),
-            # Phase 2: Các đợt
-            (1, 2, y + 2.21, "3. Pre-seed device_tasks 4 đợt (PENDING) · Sem=500", False, "60A5FA", 3.65),
-            (1, 0, y + 2.67, "4. Mở Wave 1 (1% RUNNING, +24h) → 200 OK", True, "60A5FA", 3.40),
-            # Phase 3: Báo danh
+            # Phase 1: Start
+            (0, 1, y + 1.11, "1. POST /campaigns → API saves DRAFT + 4 campaign_waves", False, C_CYAN, 3.85),
+            (0, 1, y + 1.57, "2. PATCH /start → API acquires Lock(groupId) & filters", False, C_CYAN, 3.80),
+            # Phase 2: Waves
+            (1, 2, y + 2.21, "3. Pre-seed device_tasks for 4 waves (PENDING) · Sem=500", False, "60A5FA", 3.90),
+            (1, 0, y + 2.67, "4. Open Wave 1 (1% RUNNING, +24h) → 200 OK", True, "60A5FA", 3.45),
+            # Phase 3: Check-in
             (3, 1, y + 3.29, "5. POST /device-agent/check-in (HMAC)", False, C_AMBER, 3.15),
-            (1, 2, y + 3.73, "6. Check Window (#14) & giữ 1 slot tải", False, C_AMBER, 3.15),
-            (1, 3, y + 4.17, "7. 200 OK {UPDATE, CDN URL 15'} | NO_TASK", True, C_CYAN, 3.35),
-            # Phase 4: Kết quả
-            (3, 1, y + 4.74, "8. POST /result → API cập nhật DB & nhả slot Redis", False, C_WHITE, 3.95),
-            (4, 2, y + 5.20, "9. [≥95% + Soak] Đóng Wave k → Mở Wave k+1 / COMPLETED", False, C_MINT, 4.35),
+            (1, 2, y + 3.73, "6. Check Window (#14) & acquire 1 download slot", False, C_AMBER, 3.40),
+            (1, 3, y + 4.17, "7. 200 OK {UPDATE, CDN URL 15m} | NO_TASK", True, C_CYAN, 3.40),
+            # Phase 4: Result
+            (3, 1, y + 4.74, "8. POST /result → API updates DB & releases Redis slot", False, C_WHITE, 4.05),
+            (4, 2, y + 5.20, "9. [≥95% + Soak] Close Wave k → Open Wave k+1 / COMPLETED", False, C_MINT, 4.40),
             (4, 0, y + 5.66, "10. [FailureRate > Threshold, N≥50] PAUSED + Alert", True, C_CORAL, 4.45),
         ]
-        min_lx = x + 1.24
-        max_rx = x + w - 0.10
-        for src_i, dst_i, ay, label, is_dashed, col, min_lw in msgs:
-            x1 = lifelines[src_i][1]
-            x2 = lifelines[dst_i][1]
-            go_right = x2 > x1
-            sx = min(x1, x2)
-            ex = max(x1, x2)
-            head_w = 0.095
-            shaft_x = sx + (0.01 if go_right else head_w)
-            shaft_w = max(0.05, (ex - sx) - head_w - 0.01)
-
-            if is_dashed:
-                pos = shaft_x
-                seg_w, gap_w = 0.085, 0.055
-                while pos < shaft_x + shaft_w - 0.01:
-                    dw = min(seg_w, shaft_x + shaft_w - pos)
-                    self.add_shape(pos, ay - 0.010, dw, 0.020, fill_hex=col, fill_alpha=90)
-                    pos += seg_w + gap_w
-            else:
-                self.add_shape(shaft_x, ay - 0.011, shaft_w, 0.022, fill_hex=col, fill_alpha=94)
-
-            tip_x = (ex - head_w) if go_right else sx
-            self.add_shape(
-                tip_x, ay - 0.048, head_w, 0.096, geom="triangle",
-                fill_hex=col, fill_alpha=98, rot_deg=90 if go_right else 270,
-            )
-
-            lw = max(abs(x2 - x1) - 0.06, min_lw)
-            lx = max(min_lx, min((x1 + x2) / 2 - lw / 2, max_rx - lw))
-            self.add_rich_box(
-                lx, ay - 0.225, lw, 0.20,
-                [[(label, 6.9, C_WHITE if col == C_WHITE else C_TEXT, True)]],
-                align="ctr", valign="ctr", pad_in=0.01, line_spc_pct=104, spc_after_pt=0,
-                fill_hex="0B103B", fill_alpha=82, geom="roundRect", adj=15000,
-            )
+        self._draw_sequence_diagram(
+            x, y, w, h,
+            "SEQUENCE: 1. START  →  2. WAVES  →  3. CHECK-IN  →  4. RESULT",
+            lifelines, bands, msgs, accent=C_CYAN,
+        )
 
     def add_glass_table(
         self,

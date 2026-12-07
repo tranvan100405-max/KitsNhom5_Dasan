@@ -43,46 +43,43 @@ def build_16_slides() -> list[CosmicSlide]:
     seq1_img = DIAGRAMS / "sequence_release.png"
 
     # =========================================================================
-    # SLIDE 1: TRANG BÌA (NHÓM 5 · 4 THÀNH VIÊN · TÊN ĐỀ TÀI · DASAN VIETNAM)
+    # SLIDE 1: TITLE SLIDE (GROUP 5 · 4 MEMBERS · TOPIC · DASAN VIETNAM)
     # =========================================================================
     s = CosmicSlide()
     s.draw_cosmic_backdrop(seed=1)
-    # Hàng huy hiệu đỉnh: NHÓM 5 + DOANH NGHIỆP DASAN VIETNAM
     s.add_rich_box(
         0.65, 0.52, 1.75, 0.42,
-        [[("NHÓM 5", 12.5, C_BG_DEEP, True, "Segoe UI Black")]],
+        [[("GROUP 5", 12.5, C_BG_DEEP, True, "Segoe UI Black")]],
         align="ctr", valign="ctr", fill_hex=C_CYAN, fill_alpha=95,
         geom="roundRect", adj=50000, spc_after_pt=0,
     )
     s.add_rich_box(
         2.55, 0.52, 4.95, 0.42,
-        [[("DOANH NGHIỆP: DASAN VIETNAM", 11.5, C_AMBER, True, "Segoe UI Black")]],
+        [[("ENTERPRISE: DASAN VIETNAM", 11.5, C_AMBER, True, "Segoe UI Black")]],
         align="ctr", valign="ctr", fill_hex="162068", fill_alpha=82,
         line_hex=C_AMBER, line_pt=1.2, geom="roundRect", adj=50000, spc_after_pt=0,
     )
 
-    # Tên đề tài nổi bật chuẩn Cosmic Hero
     s.add_rich_box(
         0.65, 1.06, 7.25, 0.34,
-        [[("TÊN ĐỀ TÀI · 2026 KITS HANOI (SW DEVELOPER TRACK)", 10.5, C_CYAN, True)]],
+        [[("SYSTEM DESIGN TOPIC · 2026 KITS HANOI (SW DEVELOPER TRACK)", 10.5, C_CYAN, True)]],
         spc_after_pt=0,
     )
     s.add_rich_box(
         0.62, 1.38, 7.35, 1.88,
         [
-            [("THIẾT KẾ HỆ THỐNG", 32, C_WHITE, True, "Segoe UI Black")],
-            [("NỀN TẢNG TRIỂN KHAI", 28, C_CYAN, True, "Segoe UI Black")],
-            [("CẬP NHẬT FIRMWARE", 28, C_MINT, True, "Segoe UI Black")],
+            [("SYSTEM DESIGN", 32, C_WHITE, True, "Segoe UI Black")],
+            [("FIRMWARE ROLLOUT", 28, C_CYAN, True, "Segoe UI Black")],
+            [("DEPLOYMENT PLATFORM", 28, C_MINT, True, "Segoe UI Black")],
         ],
         line_spc_pct=104, spc_after_pt=2, text_glow_hex="2563EB",
     )
     s.add_rich_box(
         0.65, 3.28, 7.15, 0.56,
-        [[("Firmware Rollout Platform — System Design cho 100.000+ thiết bị mạng Switch, Router & ONT/ONU của nhà mạng ISP", 11.5, C_ICE, False)]],
+        [[("Firmware Rollout Platform — System Design for 100,000+ ISP network devices (Switch, Router & ONT/ONU)", 11.5, C_ICE, False)]],
         line_spc_pct=116, spc_after_pt=0,
     )
 
-    # Khung kính mờ giới thiệu 4 Thành viên Nhóm 5 (khớp phân công A · B · C · D)
     s.add_shape(
         0.65, 3.96, 7.20, 2.48, geom="roundRect", adj=4500,
         grad_stops=[(0, "212B7E", 68), (100, "111649", 56)],
@@ -90,7 +87,7 @@ def build_16_slides() -> list[CosmicSlide]:
     )
     s.add_rich_box(
         0.85, 4.04, 6.80, 0.36,
-        [[("THÀNH VIÊN NHÓM 5", 11.8, C_CYAN, True, "Segoe UI Black")]],
+        [[("GROUP 5 MEMBERS", 11.8, C_CYAN, True, "Segoe UI Black")]],
         valign="ctr", spc_after_pt=0,
     )
     members_cover = [
@@ -127,49 +124,48 @@ def build_16_slides() -> list[CosmicSlide]:
 
     s.add_rich_box(
         0.65, 6.66, 12.10, 0.42,
-        [[("NHÓM 5  ·  Doanh nghiệp: DASAN VietNam  |  Thời lượng: 10 phút trình bày + 3–5 phút Hỏi đáp (Q&A)  |  Slide 01 / 16", 10.5, C_MUTED, True)]],
+        [[("GROUP 5  ·  Enterprise: DASAN VietNam  |  Duration: 10-min Presentation + 3–5 min Q&A  |  Slide 01 / 16", 10.5, C_MUTED, True)]],
         valign="ctr", spc_after_pt=0,
     )
     slides.append(s)
 
     # =========================================================================
-    # SLIDE 2: PROBLEM STATEMENT, GOALS & SCOPE (MINH HỌA + LƯỚI 2x2)
+    # SLIDE 2: PROBLEM STATEMENT, GOALS & SYSTEM SCOPE
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(2, "Problem Statement, Goals & System Scope",
-                  "Chuyển đổi từ cập nhật thủ công bằng Excel sang nền tảng điều phối phân đợt an toàn",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "Transforming manual Excel-based firmware updates into a safe, staged rollout orchestration platform")
     if router_img.exists():
         s.add_framed_image(router_img, 0.48, 1.25, 3.55, 3.70, white_mat=False, accent=C_CYAN)
     s.add_kpi_card(
         0.48, 5.12, 3.55, 1.82,
-        "100.000",
+        "100,000",
         "Edge Devices (ONT / Router / Switch)",
-        "Phân bố tại 30 ISP · Bắt buộc bảo toàn kết nối dịch vụ của khách hàng",
+        "Deployed across 30 ISPs · Must preserve uninterrupted subscriber connectivity",
         accent=C_CORAL,
     )
-    s.add_glass_card(4.25, 1.25, 4.22, 2.75, "Pain Points (Bất cập hiện tại)", [
-        ("Manual Operation:", "Kỹ sư tải file lẻ từng thiết bị, theo dõi tiến độ thủ công qua Excel."),
-        ("Large Blast Radius:", "1 bản firmware lỗi đẩy đồng loạt gây mất kết nối hàng nghìn hộ dân."),
-        ("Bricking Risk:", "Lỗi ghi Flash làm treo máy, tốn chi phí cử kỹ thuật viên tới hiện trường."),
+    s.add_glass_card(4.25, 1.25, 4.22, 2.75, "Pain Points", [
+        ("Manual Operation:", "Engineers upload firmware per device and track progress manually in Excel."),
+        ("Large Blast Radius:", "Pushing a faulty firmware fleet-wide disconnects thousands of households."),
+        ("Bricking Risk:", "Flash write failures brick devices, requiring costly on-site technician visits."),
     ], accent=C_CORAL, badge="01")
 
-    s.add_glass_card(8.65, 1.25, 4.20, 2.75, "Design Goals (Mục tiêu cốt lõi)", [
-        ("Zero-Brick Hardware:", "Giữ nguyên bản cũ ở Bank A cho tới khi Bank B verify thành công."),
-        ("Canary Rollout:", "Chia đợt 1% → 10% → 50% → 100% kèm cơ chế Auto-Pause tự động."),
-        ("High Scale & Audit:", "Offload 20 Gbps sang CDN; Four-Eyes Approval & lưu Audit Trail."),
+    s.add_glass_card(8.65, 1.25, 4.20, 2.75, "Design Goals", [
+        ("Zero-Brick Hardware:", "Preserve verified firmware on Bank A until Bank B passes verification."),
+        ("Canary Rollout:", "Staged waves 1% → 10% → 50% → 100% with mechanical Auto-Pause."),
+        ("High Scale & Audit:", "Offload 20 Gbps to CDN; Four-Eyes Approval & Append-Only Audit Trail."),
     ], accent=C_MINT, badge="02")
 
-    s.add_glass_card(4.25, 4.20, 4.22, 2.75, "In-Scope (Phạm vi thiết kế)", [
-        ("Release Governance:", "Upload SHA-256, Four-Eyes Approval, Deprecate & Compatibility check."),
+    s.add_glass_card(4.25, 4.20, 4.22, 2.75, "In-Scope", [
+        ("Release Governance:", "SHA-256 verification, Four-Eyes Approval, Deprecate & Compatibility check."),
         ("Rollout & Edge Agent:", "Pull Check-in, Download Semaphore, Maintenance Window & Rollback."),
-        ("Advisory AI:", "Gom nhóm Error Logs & gợi ý tham khảo qua Strict JSON Schema."),
+        ("Advisory AI:", "Group Error Logs & provide read-only advice via Strict JSON Schema."),
     ], accent=C_CYAN, badge="03")
 
     s.add_glass_card(8.65, 4.20, 4.20, 2.75, "Out-of-Scope & Assumptions", [
-        ("Out-of-Scope:", "Không lập trình C Bootloader; không thay thế ACS cấu hình VLAN/VoIP."),
-        ("Human-in-the-Loop:", "AI chỉ hỗ trợ tham khảo, không có quyền gọi Pause, Abort hay Rollback."),
-        ("Assumptions:", "Thiết bị sau NAT/Firewall, Pull check-in 5 phút/lần, firmware ~50 MB."),
+        ("Out-of-Scope:", "No C Bootloader coding; does not replace ACS for VLAN/VoIP provisioning."),
+        ("Human-in-the-Loop:", "AI is advisory-only and cannot trigger Pause, Abort, or Rollback."),
+        ("Assumptions:", "Devices behind ISP NAT/Firewall, 5-min Pull check-in, ~50 MB firmware."),
     ], accent=C_AMBER, badge="04")
     slides.append(s)
 
@@ -178,82 +174,75 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(3, "System Actors, Use Cases & Domain Glossary",
-                  "Tách biệt 2 miền xác thực (Web JWT vs. Device HMAC) & áp dụng Least Privilege",
-                  "Nguyễn Trí Dũng", C_CYAN)
+                  "Separating 2 auth domains (Web JWT vs. Device HMAC) & enforcing Least Privilege")
     s.add_glass_table(
         0.48, 1.25,
         col_widths=[1.55, 1.25, 2.55, 2.15],
         row_h=0.92,
-        headers=["Actor", "Auth", "Use Cases chính", "Ràng buộc quyền hạn"],
+        headers=["Actor", "Auth", "Primary Use Cases", "Permission Constraints"],
         rows=[
             [("DEVELOPER", C_CYAN, True), ("JWT Bearer", C_TEXT, False),
-             ("Upload gói .bin + metadata + SHA-256", C_WHITE, False), ("Không tự approve & không chạy rollout", C_CORAL, False)],
+             ("Upload .bin package + metadata + SHA-256", C_WHITE, False), ("Cannot self-approve or run rollouts", C_CORAL, False)],
             [("QA ENGINEER", C_MINT, True), ("JWT Bearer", C_TEXT, False),
-             ("Kiểm thử & phê duyệt độc lập (/approve)", C_WHITE, False), ("Four-Eyes: Cấm duyệt bản tự upload", C_CORAL, False)],
+             ("Validate & independently approve (/approve)", C_WHITE, False), ("Four-Eyes: Cannot approve own upload", C_CORAL, False)],
             [("OPERATOR", C_AMBER, True), ("JWT Bearer", C_TEXT, False),
-             ("Tạo & điều khiển Campaign, xem Dashboard", C_WHITE, False), ("Chỉ được chọn bản đã APPROVED", C_ICE, False)],
+             ("Create/control Campaigns & view Dashboard", C_WHITE, False), ("Can only select APPROVED firmware", C_ICE, False)],
             [("SYSTEM ADMIN", C_PURPLE, True), ("JWT Bearer", C_TEXT, False),
-             ("Thu hồi bản lỗi (/deprecate), đọc Audit", C_WHITE, False), ("Tách biệt khỏi quyền upload/rollout", C_ICE, False)],
+             ("Deprecate faulty builds (/deprecate), read Audit", C_WHITE, False), ("Separated from upload/rollout roles", C_ICE, False)],
             [("EDGE DEVICE\n(100k ONT/ONU)", C_LAVENDER, True), ("HMAC-SHA256\n/ mTLS", C_MINT, True),
-             ("Pull check-in 5', tải CDN, flash Bank B", C_WHITE, False), ("Chỉ gọi 2 endpoint /device-agent/*", C_CORAL, False)],
+             ("Pull check-in 5m, CDN download, flash Bank B", C_WHITE, False), ("Restricted to 2 /device-agent/* APIs", C_CORAL, False)],
         ],
         header_accent=C_CYAN,
         font_pt=10.0,
     )
-    s.add_glass_card(8.15, 1.25, 4.70, 5.52, "Domain Glossary (Thuật ngữ chuẩn)", [
-        ("ONT / ONU:", "Thiết bị đầu cuối quang tại nhà thuê bao, nằm sau NAT/Firewall ISP."),
-        ("Pull Check-in:", "Thiết bị chủ động báo danh hỏi việc mỗi 300s ± 30s Random Jitter."),
-        ("Four-Eyes Approval:", "Phê duyệt 2 người độc lập: QA duyệt ≠ Developer tải lên."),
-        ("Canary Rollout:", "Triển khai thăm dò theo đợt 1% → 10% → 50% → 100% + Soak Time."),
-        ("Auto-Pause:", "Tự động tạm dừng khi FailureRate vượt ngưỡng (N ≥ 50, độc lập AI)."),
-        ("Dual-Bank A/B:", "Ghi bản mới vào Bank B; lỗi boot 3 lần Watchdog tự về Bank A."),
+    s.add_glass_card(8.15, 1.25, 4.70, 5.52, "Domain Glossary", [
+        ("ONT / ONU:", "Optical network terminal at subscriber premises behind ISP NAT/Firewall."),
+        ("Pull Check-in:", "Device polls server every 300s ± 30s Random Jitter for pending tasks."),
+        ("Four-Eyes Approval:", "Independent two-person sign-off: QA approver ≠ Developer uploader."),
+        ("Canary Rollout:", "Cumulative wave rollout 1% → 10% → 50% → 100% + Soak Time."),
+        ("Auto-Pause:", "Automatic pause when FailureRate exceeds threshold (N ≥ 50, AI-independent)."),
+        ("Dual-Bank A/B:", "Flash new build to Bank B; 3 boot failures auto-revert to Bank A."),
     ], accent=C_PURPLE, body_pt=10.8, spc_after=5.8)
     slides.append(s)
 
     # =========================================================================
-    # SLIDE 4: ERD RÚT GỌN (CHỈ GIỮ PK & FK) + GIẢI TRÌNH ĐẦY ĐỦ 5 CÂU HỎI BƯỚC 1
+    # SLIDE 4: SIMPLIFIED ERD (PK / FK) & 5 STEP-1 DESIGN QUESTIONS
     # =========================================================================
     s = CosmicSlide()
-    s.draw_header(4, "Mô hình ERD (PK / FK) & Giải trình 5 Câu hỏi Bước 1",
-                  "Bản ERD rút gọn chỉ giữ tên Khóa chính / Khóa ngoại (erd_pk_fk.*) giúp quan sát trực quan 17 quan hệ",
-                  "Nguyễn Trí Dũng", C_CYAN)
+    s.draw_header(4, "ERD Model (PK / FK) & 5 Step-1 Design Questions",
+                  "Simplified PK/FK-only ERD (erd_pk_fk.*) highlighting all 9 tables & 17 foreign-key relationships")
 
-    # Khung Trái: Sơ đồ ERD Vector 9 Bảng (Chỉ giữ PK & FK — 0 đường cắt bảng)
     s.add_shape(
         0.36, 1.15, 5.22, 5.98, geom="roundRect", adj=3200,
         grad_stops=[(0, "141D5E", 76), (100, "0B1038", 68)],
         line_hex=C_CYAN, line_pt=1.35, line_alpha=88, glow_hex=C_CYAN,
     )
-    # Vẽ 17 đường nối quan hệ PK -> FK trước để nằm gọn dưới mép bảng
-    s.add_erd_wire([(2.22, 1.65), (2.00, 1.65)], C_MUTED)                                               # members -> audit_logs
-    s.add_erd_wire([(2.75, 1.905), (2.75, 2.48)], C_CYAN)                                               # members -> fw.uploadedBy
-    s.add_erd_wire([(3.20, 1.905), (3.20, 2.48)], C_PURPLE)                                             # members -> fw.approvedBy
-    s.add_erd_wire([(2.22, 1.82), (2.11, 1.82), (2.11, 2.24), (1.60, 2.24), (1.60, 2.48)], C_CYAN)      # members -> campaigns
-    s.add_erd_wire([(4.66, 1.905), (4.66, 2.48)], "60A5FA")                                             # groups -> devices
-    s.add_erd_wire([(4.66, 1.38), (4.66, 1.24), (0.44, 1.24), (0.44, 2.85), (0.52, 2.85)], "60A5FA")    # groups -> campaigns
-    s.add_erd_wire([(2.22, 2.95), (2.00, 2.95)], C_PURPLE)                                              # fw -> campaigns
-    s.add_erd_wire([(3.70, 2.95), (3.92, 2.95)], C_PURPLE)                                              # fw -> devices
-    s.add_erd_wire([(2.75, 3.375), (2.75, 4.18)], C_PURPLE)                                             # fw -> tasks.fromFw
-    s.add_erd_wire([(3.20, 3.375), (3.20, 4.18)], C_CORAL)                                              # fw -> tasks.toFw
-    s.add_erd_wire([(3.70, 3.25), (3.81, 3.25), (3.81, 4.55), (3.92, 4.55)], C_PURPLE)                  # fw -> histories
-    s.add_erd_wire([(1.26, 3.56), (1.26, 4.28)], C_MINT)                                                # campaigns -> waves
-    s.add_erd_wire([(2.00, 3.35), (2.11, 3.35), (2.11, 4.45), (2.22, 4.45)], C_MINT)                    # campaigns -> tasks
-    s.add_erd_wire([(2.00, 4.68), (2.22, 4.68)], C_AMBER)                                               # waves -> tasks
-    s.add_erd_wire([(4.66, 3.375), (4.66, 4.24)], C_CYAN)                                               # devices -> histories
-    s.add_erd_wire([(5.40, 3.05), (5.48, 3.05), (5.48, 5.92), (2.96, 5.92), (2.96, 5.63)], C_CYAN)      # devices -> tasks
-    s.add_erd_wire([(3.70, 5.05), (3.92, 5.05)], C_MINT)                                                # tasks -> histories (1:0..1)
+    s.add_erd_wire([(2.22, 1.65), (2.00, 1.65)], C_MUTED)
+    s.add_erd_wire([(2.75, 1.905), (2.75, 2.48)], C_CYAN)
+    s.add_erd_wire([(3.20, 1.905), (3.20, 2.48)], C_PURPLE)
+    s.add_erd_wire([(2.22, 1.82), (2.11, 1.82), (2.11, 2.24), (1.60, 2.24), (1.60, 2.48)], C_CYAN)
+    s.add_erd_wire([(4.66, 1.905), (4.66, 2.48)], "60A5FA")
+    s.add_erd_wire([(4.66, 1.38), (4.66, 1.24), (0.44, 1.24), (0.44, 2.85), (0.52, 2.85)], "60A5FA")
+    s.add_erd_wire([(2.22, 2.95), (2.00, 2.95)], C_PURPLE)
+    s.add_erd_wire([(3.70, 2.95), (3.92, 2.95)], C_PURPLE)
+    s.add_erd_wire([(2.75, 3.375), (2.75, 4.18)], C_PURPLE)
+    s.add_erd_wire([(3.20, 3.375), (3.20, 4.18)], C_CORAL)
+    s.add_erd_wire([(3.70, 3.25), (3.81, 3.25), (3.81, 4.55), (3.92, 4.55)], C_PURPLE)
+    s.add_erd_wire([(1.26, 3.56), (1.26, 4.28)], C_MINT)
+    s.add_erd_wire([(2.00, 3.35), (2.11, 3.35), (2.11, 4.45), (2.22, 4.45)], C_MINT)
+    s.add_erd_wire([(2.00, 4.68), (2.22, 4.68)], C_AMBER)
+    s.add_erd_wire([(4.66, 3.375), (4.66, 4.24)], C_CYAN)
+    s.add_erd_wire([(5.40, 3.05), (5.48, 3.05), (5.48, 5.92), (2.96, 5.92), (2.96, 5.63)], C_CYAN)
+    s.add_erd_wire([(3.70, 5.05), (3.92, 5.05)], C_MINT)
 
-    # Hàng 1 ERD (3 bảng)
     s.add_erd_pk_fk_box(0.52, 1.32, 1.48, "audit_logs", [("PK", "id"), ("FK", "actorId")], C_MUTED)
     s.add_erd_pk_fk_box(2.22, 1.38, 1.48, "members", [("PK", "id")], C_CYAN)
     s.add_erd_pk_fk_box(3.92, 1.38, 1.48, "device_groups", [("PK", "id")], "60A5FA")
 
-    # Hàng 2 ERD (3 bảng)
     s.add_erd_pk_fk_box(0.52, 2.48, 1.48, "campaigns", [("PK", "id"), ("FK", "firmwareId"), ("FK", "targetGroupId"), ("FK", "createdBy")], C_MINT)
     s.add_erd_pk_fk_box(2.22, 2.48, 1.48, "firmware_versions", [("PK", "id"), ("FK", "uploadedBy"), ("FK", "approvedBy")], C_PURPLE)
     s.add_erd_pk_fk_box(3.92, 2.48, 1.48, "devices", [("PK", "id"), ("FK", "groupId"), ("FK", "currentFirmwareId")], C_CYAN)
 
-    # Hàng 3 ERD (3 bảng)
     s.add_erd_pk_fk_box(0.52, 4.28, 1.48, "campaign_waves", [("PK", "id"), ("FK", "campaignId")], C_AMBER)
     s.add_erd_pk_fk_box(2.22, 4.18, 1.48, "device_tasks", [
         ("PK", "id"), ("FK", "campaignId"), ("FK", "waveId"),
@@ -263,47 +252,45 @@ def build_16_slides() -> list[CosmicSlide]:
         ("PK", "id"), ("FK", "deviceId"), ("FK", "firmwareId"), ("FK,UK", "taskId"),
     ], C_MINT)
 
-    # Thanh chú giải ERD rút gọn dưới đáy khung trái
     s.add_rich_box(
         0.48, 6.08, 4.98, 0.96,
         [
             [("SIMPLIFIED ERD (PK / FK): ", 9.0, C_AMBER, True), ("9 Tables · 17 Foreign Keys (erd_pk_fk.*)", 9.0, C_WHITE, True)],
             [("• ", 8.5, C_CYAN, True), ("Four-Eyes CHECK: uploadedBy <> approvedBy  ·  taskId UNIQUE (1 : 0..1)", 8.5, C_ICE, False)],
-            [("• ", 8.5, C_MINT, True), ("Partial UK: uq_active_device_task(deviceId) chặn trùng active task", 8.5, C_ICE, False)],
+            [("• ", 8.5, C_MINT, True), ("Partial UK: uq_active_device_task(deviceId) blocks duplicate active tasks", 8.5, C_ICE, False)],
         ],
         fill_hex="0A0F33", fill_alpha=82, line_hex=C_CYAN, line_pt=0.9, geom="roundRect", adj=6000,
         pad_in=0.06, line_spc_pct=112, spc_after_pt=1.2,
     )
 
-    # Khung Phải: 5 Thẻ kính mờ trả lời đầy đủ tất cả các ý của 5 Câu hỏi Bước 1
     s.add_glass_card(5.72, 1.15, 3.56, 1.92, "Separate Table: campaign_waves", [
         ("Cardinality 1:N:", "campaigns 1:N campaign_waves (1→10→50→100%); campaign_waves 1:N device_tasks."),
-        ("SQL Query & FK:", "JOIN thống kê từng đợt; đặt UNIQUE(campaignId, waveOrder)."),
-        ("Independent Lifecycle:", "Quản lý riêng status/deadlineAt; tránh JSON gây lock contention."),
+        ("SQL Query & FK:", "JOIN per-wave stats; enforce UNIQUE(campaignId, waveOrder)."),
+        ("Independent Lifecycle:", "Track status/deadlineAt per wave; avoid JSON lock contention."),
     ], accent=C_CYAN, badge="Q1", title_pt=10.8, body_pt=8.4, spc_after=1.4)
 
     s.add_glass_card(9.40, 1.15, 3.56, 1.92, "Campaign vs. Device Task Status", [
-        ("Khác Granularity:", "Lưu ở 2 bảng riêng, tuyệt đối không dùng chung 1 cột status."),
+        ("Different Granularity:", "Stored in 2 separate tables; never share a single status column."),
         ("campaigns.status:", "Macro-level (DRAFT, SCHEDULED, RUNNING, PAUSED, COMPLETED, ABORTED)."),
-        ("device_tasks.status:", "Micro-level 8 bước; lúc RUNNING có máy SUCCESS, máy đang INSTALLING."),
+        ("device_tasks.status:", "Micro-level 8 states; while RUNNING, devices are in mixed states."),
     ], accent=C_PURPLE, badge="Q2", title_pt=10.8, body_pt=8.5, spc_after=1.4)
 
-    s.add_glass_card(5.72, 3.16, 3.56, 1.98, "Derived Fields (Không lưu cứng)", [
-        ("5 Metrics tính động:", "Success/Failure Rate, Completed, ActiveDownloads, TotalSuccess."),
-        ("Terminal Denominator:", "Chỉ đếm task kết thúc (loại PENDING..VERIFYING, vd 950/1000=95%)."),
-        ("SSoT + Redis Cache:", "Giữ device_tasks làm SSoT chống lệch số liệu; cache trên Redis."),
+    s.add_glass_card(5.72, 3.16, 3.56, 1.98, "Derived Fields (Not Stored)", [
+        ("5 Dynamic Metrics:", "Success/Failure Rate, Completed, ActiveDownloads, TotalSuccess."),
+        ("Terminal Denominator:", "Count terminal tasks only (exclude PENDING..VERIFYING; e.g. 950/1000=95%)."),
+        ("SSoT + Redis Cache:", "Keep device_tasks as SSoT to prevent drift; cache in Redis."),
     ], accent=C_AMBER, badge="Q3", title_pt=10.8, body_pt=8.6, spc_after=1.4)
 
     s.add_glass_card(9.40, 3.16, 3.56, 1.98, "Firmware History Tracking", [
-        ("Phân vai 3 bảng:", "devices.currentFirmwareId · device_firmware_histories · device_tasks."),
-        ("ACID Transaction:", "Khi SUCCESS gom 1 TX: đổi task + currentFirmwareId + INSERT device_firmware_histories."),
-        ("Relation 1:0..1:", "UNIQUE(taskId); lỗi/ROLLED_BACK giữ nguyên bản cũ ở Bank A."),
+        ("3-Table Separation:", "devices.currentFirmwareId · device_firmware_histories · device_tasks."),
+        ("ACID Transaction:", "On SUCCESS, 1 TX updates task + currentFirmwareId + INSERT device_firmware_histories."),
+        ("Relation 1:0..1:", "UNIQUE(taskId); failures/ROLLED_BACK keep old build on Bank A."),
     ], accent=C_MINT, badge="Q4", title_pt=10.8, body_pt=8.3, spc_after=1.3)
 
     s.add_glass_card(5.72, 5.23, 7.24, 1.90, "Fastest-Growing Tables & Indexing / Partitioning / Archiving", [
-        ("Fastest-Growing:", "device_tasks (~500k dòng/năm) & audit_logs (~2,5M dòng/năm, append-only, không ghi check-in 5')."),
-        ("Indexing:", "3 Composite Index (campaignId/deviceId/waveId, status) + Partial UK uq_active_device_task chống trùng active task."),
-        ("Retention Strategy:", "Range Partitioning theo thời gian (tháng/quý) + Archiving chiến dịch cũ sang Cold Storage."),
+        ("Fastest-Growing:", "device_tasks (~500k rows/yr) & audit_logs (~2.5M rows/yr, append-only; no 5-min check-in logs)."),
+        ("Indexing:", "3 Composite Indexes (campaignId/deviceId/waveId, status) + Partial UK uq_active_device_task."),
+        ("Retention Strategy:", "Time-based Range Partitioning (monthly/quarterly) + archive old campaigns to Cold Storage."),
     ], accent=C_CORAL, badge="Q5", title_pt=11.0, body_pt=8.7, spc_after=1.5)
     slides.append(s)
 
@@ -312,9 +299,7 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(5, "System Architecture & Pull-Based Communication",
-                  "Tách Control-Plane (Check-in 24 Mbps) khỏi Data-Plane (Binary Offload 20 Gbps qua S3 + CDN)",
-                  "Trần Nam Hải", "60A5FA")
-    # Khung sơ đồ kiến trúc Vector trực quan ở nửa trên
+                  "Decoupling Control-Plane (24 Mbps Check-in) from Data-Plane (20 Gbps Binary Offload via S3 + CDN)")
     s.add_shape(0.45, 1.20, 12.43, 2.95, geom="roundRect", adj=3000,
                 grad_stops=[(0, "172066", 62), (100, "0D1240", 52)], line_hex=C_CYAN, line_pt=1.2)
     s.add_step_node(0.68, 1.42, 2.05, 1.05, "WEB CLIENTS", "Dev · QA · Op · Adm", "Admin Portal (HTTPS)", C_CYAN)
@@ -325,26 +310,24 @@ def build_16_slides() -> list[CosmicSlide]:
     s.add_arrow_right(8.70, 1.82, 0.30, 0.22, C_PURPLE)
     s.add_step_node(9.08, 1.42, 3.55, 1.05, "ASYNC WORKERS", "Sweeper · Auto-Pause · AI", "Timeout Sweep & Log Analysis", C_PURPLE)
 
-    # Hàng 2 của sơ đồ kiến trúc: Luồng thiết bị Pull & Tải trực tiếp CDN
-    s.add_step_node(0.68, 2.82, 2.45, 1.12, "100.000 EDGE DEVICES", "ONT / ONU / Router", "Behind NAT · Dual-Bank A/B", C_AMBER)
+    s.add_step_node(0.68, 2.82, 2.45, 1.12, "100,000 EDGE DEVICES", "ONT / ONU / Router", "Behind NAT · Dual-Bank A/B", C_AMBER)
     s.add_arrow_right(3.20, 3.25, 0.32, 0.22, C_AMBER)
     s.add_step_node(3.60, 2.82, 2.85, 1.12, "PULL CHECK-IN (300s)", "Device Ingestion API", "HMAC Auth · Pre-signed URL", C_CYAN)
     s.add_arrow_right(6.52, 3.25, 0.32, 0.22, C_MINT)
     s.add_step_node(6.92, 2.82, 2.85, 1.12, "DATA-PLANE OFFLOAD", "Multi-PoP ISP CDN", "Direct GET 50 MB · 20 Gbps", C_MINT)
     s.add_arrow_right(9.84, 3.25, 0.32, 0.22, C_CORAL)
-    s.add_step_node(10.24, 2.82, 2.39, 1.12, "ORIGIN STORAGE", "S3 / MinIO Bucket", "Origin Pull ~2,5 GB (1000× less)", C_CORAL)
+    s.add_step_node(10.24, 2.82, 2.39, 1.12, "ORIGIN STORAGE", "S3 / MinIO Bucket", "Origin Pull ~2.5 GB (1000× less)", C_CORAL)
 
-    # Nửa dưới: 2 thẻ lập luận sắc bén
     s.add_glass_card(0.45, 4.32, 6.10, 2.68, "Why PULL + Phase Offset / Jitter (vs. Push/MQTT)?", [
-        ("NAT/Firewall Traversal:", "ONT đặt sau CGNAT nhà mạng với IP động, Server không thể kết nối vào."),
-        ("Resource Efficiency:", "Không tốn RAM duy trì 100k persistent TCP/MQTT sockets khi trễ ≤ 5' là đủ."),
+        ("NAT/Firewall Traversal:", "ONTs sit behind ISP CGNAT with dynamic IPs; servers cannot initiate connections."),
+        ("Resource Efficiency:", "Avoids RAM overhead of 100k persistent TCP/MQTT sockets when ≤5m latency suffices."),
         ("Anti-Thundering Herd:", "Phase Offset hash(serialNo)%300s + Random Jitter ±30s & Exponential Backoff."),
     ], accent=C_CYAN, badge="01", body_pt=10.6)
 
     s.add_glass_card(6.75, 4.32, 6.13, 2.68, "Tech Stack & Binary Offload via Multi-PoP CDN", [
-        ("PostgreSQL + Redis:", "ACID Transactions (Partial UK, Four-Eyes CHECK) + Semaphore/Nonce tốc độ cao."),
-        ("S3 + Multi-PoP CDN:", "Backend chỉ cấp Pre-signed URL (TTL 15'), tuyệt đối không stream binary."),
-        ("Control-Plane Isolation:", "Lưu lượng tải 20 Gbps tách biệt hoàn toàn, không gây nghẽn API Check-in."),
+        ("PostgreSQL + Redis:", "ACID Transactions (Partial UK, Four-Eyes CHECK) + high-speed Semaphore/Nonce."),
+        ("S3 + Multi-PoP CDN:", "Backend issues Pre-signed URLs (15m TTL) and never streams firmware binaries."),
+        ("Control-Plane Isolation:", "20 Gbps binary traffic is fully isolated from Check-in Ingestion APIs."),
     ], accent=C_MINT, badge="02", body_pt=10.6)
     slides.append(s)
 
@@ -353,22 +336,22 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(6, "Flow 1 — Release, Four-Eyes Approval & Compatibility",
-                  "Sơ đồ tuần tự khái quát (Tải lên → Phê duyệt Four-Eyes → Thu hồi) & Điều kiện tương thích Q8")
+                  "High-level Sequence (Upload → Four-Eyes Approval → Deprecate) & Q8 Compatibility Rules")
 
     s.draw_release_sequence(0.36, 1.14, 7.42, 5.94)
 
-    s.add_glass_card(7.92, 1.14, 5.05, 2.50, "Four-Eyes Approval (2 người độc lập)", [
-        ("1. Upload (DEVELOPER):", "Tính lại SHA-256 thực tế, lưu S3 lấy fileUrl (UPLOADED)."),
-        ("2. QA Review:", "Bắt buộc approvedBy ≠ uploadedBy (trùng người → 403 Forbidden)."),
-        ("3. DB Constraint:", "PostgreSQL CHECK (uploadedBy <> approvedBy) khóa cứng ở CSDL."),
+    s.add_glass_card(7.92, 1.14, 5.05, 2.50, "Four-Eyes Approval (Two-Person Control)", [
+        ("1. Upload (DEVELOPER):", "Recompute SHA-256 on server, store in S3 for fileUrl (UPLOADED)."),
+        ("2. QA Review:", "Enforce approvedBy ≠ uploadedBy (self-approval → 403 Forbidden)."),
+        ("3. DB Constraint:", "PostgreSQL CHECK (uploadedBy <> approvedBy) enforced at DB level."),
     ], accent=C_PURPLE, badge="01", body_pt=9.9, title_pt=12.4, spc_after=2.8)
 
     s.add_glass_card(7.92, 3.78, 5.05, 3.30, "Firmware Compatibility Rules (Q8)", [
-        ("1. Model & Group:", "devices.model = target.model & đúng targetGroupId."),
-        ("2. Min Version:", "current.versionCode ≥ minRequiredVersionCode (ngăn nhảy cóc)."),
-        ("3. Integer Code (Q8):", "MAJOR*10000 + MINOR*100 + PATCH (vd v2.4.1 → 20401)."),
-        ("4. Forward Only:", "current.versionCode < target.versionCode (trừ Rollback #13)."),
-        ("5–6. Active & Status:", "Không có active task & status = APPROVED (check lại trước mỗi Wave)."),
+        ("1. Model & Group:", "devices.model = target.model & matching targetGroupId."),
+        ("2. Min Version:", "current.versionCode ≥ minRequiredVersionCode (prevent version skip)."),
+        ("3. Integer Code (Q8):", "MAJOR*10000 + MINOR*100 + PATCH (e.g. v2.4.1 → 20401)."),
+        ("4. Forward Only:", "current.versionCode < target.versionCode (except Rollback #13)."),
+        ("5–6. Active & Status:", "No active task & status = APPROVED (re-checked before each Wave)."),
     ], accent=C_MINT, badge="02", body_pt=9.8, title_pt=12.4, spc_after=2.6)
     slides.append(s)
 
@@ -377,21 +360,21 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(7, "Flow 2 — Campaign Rollout Sequence & Wave Selection",
-                  "Sơ đồ tuần tự 4 giai đoạn (Bắt đầu → Các đợt → Báo danh → Kết quả) & Logic chọn thiết bị từng đợt")
+                  "4-Phase Sequence Diagram (Start → Waves → Check-in → Result) & Per-Wave Device Selection Logic")
 
     s.draw_campaign_sequence(0.36, 1.14, 7.72, 5.98)
 
-    s.add_glass_card(8.22, 1.14, 4.75, 4.10, "Device Selection per Wave (Chọn máy)", [
-        ("Lọc chung (Start):", "Khớp model & groupId, minRequired ≤ ver < target, APPROVED, không vướng active task."),
-        ("Wave 1 · 1% (500):", "Chọn chủ đích (Lab / nội bộ ISP + đủ Hardware Revisions), loại trừ VIP · Soak 2–4h."),
-        ("Wave 2 · 10% (+4.500):", "Hộ dân phổ thông 1–2 Region kiểm tải CDN, loại trừ VIP · Gate ≥95% + Soak ≥2h."),
-        ("Wave 3 · 50% (+20.000):", "Mở rộng diện rộng liên vùng sau 2 kỳ Soak ổn định · Gate ≥95% + Soak."),
-        ("Wave 4 · 100% (+25.000):", "Toàn bộ máy còn lại, gồm nhóm VIP cập nhật trong khung maintenanceWindow."),
+    s.add_glass_card(8.22, 1.14, 4.75, 4.10, "Device Selection per Wave (50k Target)", [
+        ("Common Filter (Start):", "Match model & groupId, minRequired ≤ ver < target, APPROVED, no active task."),
+        ("Wave 1 · 1% (500):", "Curated Lab / ISP internal + diverse Hardware Revisions, exclude VIP · Soak 2–4h."),
+        ("Wave 2 · 10% (+4,500):", "Residential in 1–2 Regions to test CDN load, exclude VIP · Gate ≥95% + Soak ≥2h."),
+        ("Wave 3 · 50% (+20,000):", "Broad multi-region expansion after 2 stable Soak windows · Gate ≥95% + Soak."),
+        ("Wave 4 · 100% (+25,000):", "All remaining devices, including VIP group inside maintenanceWindow."),
     ], accent=C_MINT, badge="01", body_pt=9.8, title_pt=12.4, spc_after=3.0)
 
     s.add_glass_card(8.22, 5.36, 4.75, 1.76, "Concurrency & Semaphore (Q6, #9)", [
-        ("Semaphore (Q6):", "sem:campaign:{id} giới hạn 500 slots; nhả slot sớm ngay khi DOWNLOADED."),
-        ("2-Layer Lock (#9):", "Redis Lock(groupId) + Partial UK uq_active_device_task chặn xung đột 409."),
+        ("Semaphore (Q6):", "sem:campaign:{id} caps 500 slots; releases early on DOWNLOADED."),
+        ("2-Layer Lock (#9):", "Redis Lock(groupId) + Partial UK uq_active_device_task reject 409."),
     ], accent=C_PURPLE, badge="02", body_pt=9.8, title_pt=12.4, spc_after=2.6)
     slides.append(s)
 
@@ -400,50 +383,48 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(8, "State Machines: Campaign & Device Task Lifecycle",
-                  "Phân tách rõ vòng đời điều phối cấp Campaign (6 states) và thực thi cấp Device Task (8 states)")
-    # Khung Trái: Campaign State Machine
+                  "Separating macro-level Campaign orchestration (6 states) from micro-level Device Task execution (8 states)")
     s.add_shape(0.45, 1.20, 6.05, 5.80, geom="roundRect", adj=3500,
                 grad_stops=[(0, C_CYAN, 16), (100, "101547", 58)], line_hex=C_CYAN, line_pt=1.3)
     s.add_rich_box(0.65, 1.28, 5.65, 0.44, [[("1. CAMPAIGN LIFECYCLE (6 STATES)", 12.2, C_CYAN, True)]], spc_after_pt=0)
-    s.add_step_node(0.70, 1.82, 1.65, 0.88, "INITIAL", "DRAFT", "Operator tạo mới", C_ICE)
+    s.add_step_node(0.70, 1.82, 1.65, 0.88, "INITIAL", "DRAFT", "Operator creates", C_ICE)
     s.add_arrow_right(2.40, 2.15, 0.24, 0.18, C_ICE)
-    s.add_step_node(2.70, 1.82, 1.65, 0.88, "SCHEDULE", "SCHEDULED", "Scheduler kích hoạt", "60A5FA")
+    s.add_step_node(2.70, 1.82, 1.65, 0.88, "SCHEDULE", "SCHEDULED", "Scheduler triggers", "60A5FA")
     s.add_arrow_right(4.40, 2.15, 0.24, 0.18, C_MINT)
-    s.add_step_node(4.70, 1.82, 1.55, 0.88, "ACTIVE", "RUNNING", "Thực thi Wave 1→4", C_MINT)
+    s.add_step_node(4.70, 1.82, 1.55, 0.88, "ACTIVE", "RUNNING", "Execute Wave 1→4", C_MINT)
 
     s.add_step_node(0.70, 3.02, 1.80, 0.92, "SUSPENDED", "PAUSED", "Auto-Pause / Op Pause", C_AMBER)
-    s.add_step_node(2.72, 3.02, 1.70, 0.92, "TERMINAL", "COMPLETED", "Wave 4 xong / Deadline", C_CYAN)
+    s.add_step_node(2.72, 3.02, 1.70, 0.92, "TERMINAL", "COMPLETED", "Wave 4 done / Deadline", C_CYAN)
     s.add_step_node(4.62, 3.02, 1.63, 0.92, "TERMINAL", "ABORTED", "PENDING → FAILED", C_CORAL)
 
     s.add_rich_box(0.68, 4.12, 5.60, 2.75, [
-        [("▸ ", 10.8, C_CYAN, True), ("Wave Status Rule: ", 10.8, C_WHITE, True), ("Wave không có trạng thái FAILED; khi vượt ngưỡng lỗi, Campaign chuyển sang PAUSED.", 10.8, C_TEXT, False)],
-        [("▸ ", 10.8, C_AMBER, True), ("In-Flight Safety: ", 10.8, C_WHITE, True), ("Khi PAUSED/ABORTED, máy đang flash chạy nốt an toàn; task PENDING chưa chạy đổi sang FAILED (CAMPAIGN_ABORTED) để giải phóng khóa UK.", 10.8, C_TEXT, False)],
-        [("▸ ", 10.8, C_MINT, True), ("Wave Deadline (Q7): ", 10.8, C_WHITE, True), ("Mỗi Wave có deadlineAt (mặc định +24h) chống kẹt chiến dịch do máy OFFLINE.", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_CYAN, True), ("Wave Status Rule: ", 10.8, C_WHITE, True), ("Waves have no FAILED state; exceeding FailureRate pauses the Campaign (PAUSED).", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_AMBER, True), ("In-Flight Safety: ", 10.8, C_WHITE, True), ("On PAUSED/ABORTED, flashing devices finish safely; remaining PENDING tasks turn FAILED (CAMPAIGN_ABORTED) to release Partial UK.", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_MINT, True), ("Wave Deadline (Q7): ", 10.8, C_WHITE, True), ("Each Wave sets deadlineAt (default +24h) so OFFLINE devices never stall rollout.", 10.8, C_TEXT, False)],
     ], line_spc_pct=116, spc_after_pt=4.5)
 
-    # Khung Phải: Device Task State Machine
     s.add_shape(6.72, 1.20, 6.16, 5.80, geom="roundRect", adj=3500,
                 grad_stops=[(0, C_PURPLE, 16), (100, "101547", 58)], line_hex=C_PURPLE, line_pt=1.3)
     s.add_rich_box(6.92, 1.28, 5.75, 0.44, [[("2. DEVICE TASK LIFECYCLE (8 STATES)", 12.2, C_LAVENDER, True)]], spc_after_pt=0)
     d_steps = [
-        ("1. QUEUED", "PENDING", "Chờ Check-in", C_ICE),
-        ("2. GET 15'", "DOWNLOADING", "Giữ 1 Slot tải", C_CYAN),
-        ("3. FLASH 10'", "INSTALLING", "Nhả Slot · Bank B", "60A5FA"),
-        ("4. BOOT 5'", "VERIFYING", "Watchdog Timer", C_PURPLE),
+        ("1. QUEUED", "PENDING", "Await Check-in", C_ICE),
+        ("2. GET 15m", "DOWNLOADING", "Holds 1 Slot", C_CYAN),
+        ("3. FLASH 10m", "INSTALLING", "Free Slot · Bank B", "60A5FA"),
+        ("4. BOOT 5m", "VERIFYING", "Watchdog Timer", C_PURPLE),
     ]
     for idx, (dt, dn, ds, dc) in enumerate(d_steps):
         dx = 6.90 + idx * 1.46
         s.add_step_node(dx, 1.82, 1.36, 0.88, dt, dn, ds, dc)
 
     s.add_step_node(6.90, 3.02, 1.36, 0.92, "TERMINAL", "SUCCESS", "Update currentFw", C_MINT)
-    s.add_step_node(8.36, 3.02, 1.42, 0.92, "WATCHDOG", "ROLLED_BACK", "Về Bank A · No retry", C_CORAL)
-    s.add_step_node(9.88, 3.02, 1.36, 0.92, "RETRYABLE", "FAILED", "Retry ≤3 lần", C_AMBER)
-    s.add_step_node(11.34, 3.02, 1.36, 0.92, "NO HEARTBEAT", "TIMEOUT", "Quá 15/10/5'", C_AMBER)
+    s.add_step_node(8.36, 3.02, 1.42, 0.92, "WATCHDOG", "ROLLED_BACK", "Bank A · No retry", C_CORAL)
+    s.add_step_node(9.88, 3.02, 1.36, 0.92, "RETRYABLE", "FAILED", "Retry ≤3 times", C_AMBER)
+    s.add_step_node(11.34, 3.02, 1.36, 0.92, "NO HEARTBEAT", "TIMEOUT", "Over 15/10/5m", C_AMBER)
 
     s.add_rich_box(6.92, 4.12, 5.78, 2.75, [
-        [("▸ ", 10.8, C_LAVENDER, True), ("Retry & Exponential Backoff (Q9): ", 10.8, C_WHITE, True), ("Tối đa 3 lần (1' → 5' → 15'); ROLLED_BACK không tự động retry.", 10.8, C_TEXT, False)],
-        [("▸ ", 10.8, C_MINT, True), ("Active Partition Safety (#5): ", 10.8, C_WHITE, True), ("Giữ nguyên firmware cũ ở Bank A cho tới khi VERIFYING báo SUCCESS.", 10.8, C_TEXT, False)],
-        [("▸ ", 10.8, C_CYAN, True), ("Idempotency & Reconciliation (#8): ", 10.8, C_WHITE, True), ("Khóa (taskId, attempt, stage) xử lý trùng request; tự đối soát qua currentVersion ở kỳ check-in kế tiếp.", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_LAVENDER, True), ("Retry & Exponential Backoff (Q9): ", 10.8, C_WHITE, True), ("Max 3 attempts (1m → 5m → 15m); ROLLED_BACK never auto-retries.", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_MINT, True), ("Active Partition Safety (#5): ", 10.8, C_WHITE, True), ("Old firmware stays intact on Bank A until VERIFYING reports SUCCESS.", 10.8, C_TEXT, False)],
+        [("▸ ", 10.8, C_CYAN, True), ("Idempotency & Reconciliation (#8): ", 10.8, C_WHITE, True), ("Key (taskId, attempt, stage) handles duplicates; reconciles via currentVersion on next check-in.", 10.8, C_TEXT, False)],
     ], line_spc_pct=116, spc_after_pt=4.5)
     slides.append(s)
 
@@ -452,39 +433,38 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(9, "Error Handling, Dual-Bank A/B & Auto-Pause",
-                  "Ma trận xử lý 6 kịch bản sự cố từ tầng phần cứng thiết bị đến điều phối chiến dịch",
-                  "Nam Hải · Đức Văn · Trọng Hiếu", C_CORAL)
+                  "6-scenario failure handling matrix from device hardware protection to campaign orchestration")
     s.add_glass_table(
         0.45, 1.22,
         col_widths=[2.15, 2.55, 3.25],
         row_h=0.82,
-        headers=["Failure Scenario", "Cơ chế phát hiện", "Cơ chế khôi phục / Điều phối"],
+        headers=["Failure Scenario", "Detection Mechanism", "Recovery / Orchestration Action"],
         rows=[
-            [("1. Network Drop (Tải)", C_CYAN, True), ("Socket error / HTTP timeout", C_TEXT, False),
-             ("Nhả ngay slot tải; về PENDING retry 1'→5'→15'", C_WHITE, False)],
-            [("2. Power Loss / Silent", C_AMBER, True), ("Sweeper quá 15' / 10' / 5'", C_TEXT, False),
-             ("Đánh dấu TIMEOUT + retry; bật lại vẫn boot Bank A", C_WHITE, False)],
+            [("1. Network Drop", C_CYAN, True), ("Socket error / HTTP timeout", C_TEXT, False),
+             ("Release download slot immediately; retry PENDING 1m→5m→15m", C_WHITE, False)],
+            [("2. Power Loss / Silent", C_AMBER, True), ("Sweeper exceeds 15m / 10m / 5m", C_TEXT, False),
+             ("Mark TIMEOUT + retry; device boots safely from Bank A", C_WHITE, False)],
             [("3. Checksum Mismatch", C_AMBER, True), ("SHA-256(file) ≠ checksum", C_TEXT, False),
-             ("Hủy file lỗi trước khi flash; retry tối đa 3 lần", C_WHITE, False)],
-            [("4. Post-Flash Boot-loop", C_CORAL, True), ("Watchdog đếm boot_try == 3", C_TEXT, False),
-             ("Bootloader tự về Bank A, báo ROLLED_BACK (no retry)", C_MINT, True)],
-            [("5. Concurrency / Spike", C_PURPLE, True), ("Lock+Partial UK / Worker 30s", C_TEXT, False),
-             ("Từ chối 409; Auto-Pause chuyển PAUSED trong ≤ 30s", C_WHITE, False)],
-            [("6. Post-Completed Fault\n(Bonus #13)", C_LAVENDER, True), ("NOC Monitoring / Hậu kiểm", C_TEXT, False),
-             ("ADMIN /deprecate + tạo Rollback Campaign từ histories", C_MINT, True)],
+             ("Discard corrupted image before flash; retry up to 3 times", C_WHITE, False)],
+            [("4. Post-Flash Boot-loop", C_CORAL, True), ("Watchdog counts boot_try == 3", C_TEXT, False),
+             ("Bootloader auto-reverts to Bank A, reports ROLLED_BACK (no retry)", C_MINT, True)],
+            [("5. Concurrency / Spike", C_PURPLE, True), ("Lock+Partial UK / 30s Worker", C_TEXT, False),
+             ("Reject 409 Conflict; Auto-Pause switches to PAUSED in ≤30s", C_WHITE, False)],
+            [("6. Post-Completed Fault\n(Bonus #13)", C_LAVENDER, True), ("NOC Monitoring / Post-Audit", C_TEXT, False),
+             ("ADMIN /deprecate + launch Rollback Campaign via histories", C_MINT, True)],
         ],
         header_accent=C_CORAL,
         font_pt=9.6,
     )
     s.add_glass_card(8.62, 1.22, 4.26, 2.72, "Dual-Bank A/B & Watchdog", [
-        ("Bank A (Active):", "Giữ nguyên firmware cũ ổn định; mất điện lúc flash không gây brick."),
-        ("Bank B (Inactive):", "Ghi bản mới, đặt boot_try=1; lỗi boot 3 lần tự fallback về Bank A."),
+        ("Bank A (Active):", "Keeps verified firmware untouched; power loss during flash never bricks."),
+        ("Bank B (Inactive):", "Flashes new build with boot_try=1; 3 boot failures fallback to Bank A."),
     ], accent=C_MINT, badge="HW", body_pt=10.5)
 
     s.add_glass_card(8.62, 4.10, 4.26, 2.86, "Auto-Pause & Observability (#11)", [
-        ("FailureRate (Q3, Q4):", "Lỗi_cuối / Task_kết_thúc trong Wave đang chạy (không đếm retry)."),
-        ("Cold-Start Guard:", "Đợi mẫu N ≥ min(50, 50% Wave) tránh dừng sớm do nhiễu nhỏ."),
-        ("Observability Alerts:", "Cảnh báo khi ROLLED_BACK > 0 tăng nhanh hoặc dồn TIMEOUT ở VERIFYING."),
+        ("FailureRate (Q3, Q4):", "Final failures / Terminal tasks in active Wave (excludes retries)."),
+        ("Cold-Start Guard:", "Requires N ≥ min(50, 50% Wave) to prevent false-positive pauses."),
+        ("Observability Alerts:", "Red alerts on ROLLED_BACK > 0 spikes or clustered VERIFYING timeouts."),
     ], accent=C_CYAN, badge="SW", body_pt=10.5)
     slides.append(s)
 
@@ -493,25 +473,24 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(10, "Capacity Estimation, Bottlenecks & 10× Scaling",
-                  "Toàn bộ số liệu được kiểm chứng bằng capacity_calc.py (16/16 asserts PASS) dựa trên đề bài",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "All metrics verified by capacity_calc.py (16/16 asserts PASS) based on assignment parameters")
     kpis = [
-        ("333 RPS", "Avg Check-in (100k / 300s)", "Peak Herd: 1.500–3.000 RPS → Còn ~433 RPS nhờ Phase Offset", C_CYAN),
-        ("250 GB", "10% Cumulative Wave (5.000 máy)", "Riêng Wave 2 (+9%): 225 GB · Toàn chiến dịch 50k máy: 2,5 TB", "60A5FA"),
-        ("20 Gbps", "Peak Egress (500 slots × 5 MB/s)", "Không giới hạn slot = 2 Tbps · Multi-PoP CDN giảm tải 1.000×", C_CORAL),
-        ("~49 PHÚT", "Download + Install 4 Waves (Q6)", "Tổng: ~4,8h (ONLINE) · 8h (deadline 1h) · 100h (mặc định Q7 24h)", C_MINT),
-        ("500K / NĂM", "Tăng trưởng Bảng device_tasks", "Kèm ~2,5M dòng audit_logs (~1,4 GB/năm · Không log heartbeat)", C_AMBER),
-        ("1.000.000", "10× Scale Scenario (1M Devices)", "3.333 RPS avg · 30.000 RPS peak · 200 Gbps nếu mở 5.000 slots", C_PURPLE),
+        ("333 RPS", "Avg Check-in (100k / 300s)", "Peak Herd: 1,500–3,000 RPS → ~433 RPS via Phase Offset", C_CYAN),
+        ("250 GB", "10% Cumulative Wave (5,000 units)", "Wave 2 delta (+9%): 225 GB · Full 50k campaign: 2.5 TB", "60A5FA"),
+        ("20 Gbps", "Peak Egress (500 slots × 5 MB/s)", "Uncapped = 2 Tbps · Multi-PoP CDN cuts Origin load 1,000×", C_CORAL),
+        ("~49 MIN", "Download + Install 4 Waves (Q6)", "Total: ~4.8h (ONLINE) · 8h (1h deadline) · 100h (Q7 24h)", C_MINT),
+        ("500K / YR", "device_tasks Table Growth", "Plus ~2.5M audit_logs (~1.4 GB/yr · No 5m heartbeat logs)", C_AMBER),
+        ("1,000,000", "10× Scale Scenario (1M Devices)", "3,333 RPS avg · 30,000 RPS peak · 200 Gbps at 5,000 slots", C_PURPLE),
     ]
     for idx, (k_num, k_lbl, k_sub, k_col) in enumerate(kpis):
         kx = 0.48 + (idx % 3) * 4.18
         ky = 1.22 + (idx // 3) * 1.72
         s.add_kpi_card(kx, ky, 3.98, 1.56, k_num, k_lbl, k_sub, accent=k_col)
 
-    s.add_glass_card(0.48, 4.75, 12.37, 2.22, "Bottleneck Analysis & 10× Scaling Strategy (1.000.000 Devices)", [
-        ("1. Primary Bottleneck — Egress 20 → 200 Gbps:", "Triển khai Multi-PoP ISP CDN + phân bổ Download Semaphore theo từng khu vực PoP."),
-        ("2. Check-in Spike 30.000 RPS & DB Write Load:", "Stateless Ingestion bật HTTP/2 + TLS Resumption; đệm lastCheckInAt trên Redis, batch flush DB mỗi 30–60s."),
-        ("3. Table Growth (5M tasks + 25M audits/năm):", "Redis Cluster (shard theo campaignId) + PostgreSQL Range Partitioning theo tháng & Cold Storage S3."),
+    s.add_glass_card(0.48, 4.75, 12.37, 2.22, "Bottleneck Analysis & 10× Scaling Strategy (1,000,000 Devices)", [
+        ("1. Primary Bottleneck — Egress 20 → 200 Gbps:", "Deploy Multi-PoP ISP CDN + partition Download Semaphores regionally per PoP."),
+        ("2. Check-in Spike 30,000 RPS & DB Write Load:", "Stateless Ingestion with HTTP/2 + TLS Resumption; buffer lastCheckInAt in Redis, batch flush every 30–60s."),
+        ("3. Table Growth (5M tasks + 25M audits/yr):", "Redis Cluster (sharded by campaignId) + monthly PostgreSQL Range Partitioning & S3 Cold Storage."),
     ], accent=C_CYAN, body_pt=10.5, spc_after=3.0)
     slides.append(s)
 
@@ -520,13 +499,12 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(11, "Security: RBAC Matrix, Device Auth & Audit Trail",
-                  "Segregation of Duties · Four-Eyes Approval · Per-Device HMAC · Append-Only Audit Trail",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "Segregation of Duties · Four-Eyes Approval · Per-Device HMAC · Append-Only Audit Trail")
     s.add_glass_table(
         0.45, 1.22,
         col_widths=[2.75, 0.90, 0.90, 0.90, 1.00, 0.95],
         row_h=0.71,
-        headers=["API Endpoint (Bước 3)", "ADMIN", "DEV", "QA", "OPER.", "DEVICE"],
+        headers=["API Endpoint (Step 3)", "ADMIN", "DEV", "QA", "OPER.", "DEVICE"],
         rows=[
             [("POST /api/firmware (Upload)", C_WHITE, True), ("✘", C_MUTED, False), ("✔", C_MINT, True),
              ("✘", C_MUTED, False), ("✘", C_MUTED, False), ("✘", C_MUTED, False)],
@@ -548,14 +526,14 @@ def build_16_slides() -> list[CosmicSlide]:
     )
     s.add_glass_card(8.05, 1.22, 4.82, 2.82, "Per-Device HMAC-SHA256 vs. Web JWT", [
         ("Canonical Payload:", "serialNo + timestamp + nonce + METHOD + PATH + SHA256(body)."),
-        ("Anti-Replay:", "Lệch timestamp > 300s hoặc trùng Redis Nonce → từ chối 401."),
-        ("Secret Isolation:", "Lưu secret riêng từng máy tại KMS → lộ 1 máy chỉ rotate 1 máy."),
+        ("Anti-Replay:", "Clock skew > 300s or reused Redis Nonce → rejected with 401."),
+        ("Secret Isolation:", "Unique per-device secret in KMS → 1 leak only rotates 1 device."),
     ], accent=C_CYAN, badge="AUTH", body_pt=10.5)
 
     s.add_glass_card(8.05, 4.20, 4.82, 2.80, "Append-Only Audit Trail (audit_logs)", [
         ("Actor Types:", "MEMBER (FK) · SYSTEM (Auto-pause) · DEVICE (actorId = NULL)."),
-        ("Immutability:", "Không API sửa/xóa + REVOKE UPDATE/DELETE + Trigger (mở rộng: Hash-chain/WORM)."),
-        ("Security Logging:", "Ghi cả các truy cập bị từ chối 401/403; không ghi check-in 5'."),
+        ("Immutability:", "No update/delete APIs + REVOKE UPDATE/DELETE + Trigger (roadmap: Hash-chain/WORM)."),
+        ("Security Logging:", "Logs denied 401/403 attempts; excludes routine 5-min check-ins."),
     ], accent=C_MINT, badge="LOG", body_pt=10.3)
     slides.append(s)
 
@@ -564,14 +542,13 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(12, "REST API Design & 3 Core Endpoints (*)",
-                  "Chuẩn Response Envelope { status, message, data } · Semantic HTTP Codes & Dual Auth Domains",
-                  "Trần Nam Hải", "60A5FA")
-    s.add_glass_card(0.45, 1.22, 5.25, 5.76, "RESTful Design Principles (Bước 3)", [
-        ("Resource Nouns:", "Dùng danh từ tài nguyên: /api/firmware, /devices, /campaigns, /audit-logs."),
-        ("HTTP Methods:", "GET (truy vấn) · POST (khởi tạo / check-in) · PATCH (chuyển trạng thái)."),
+                  "Unified Response Envelope { status, message, data } · Semantic HTTP Codes & Dual Auth Domains")
+    s.add_glass_card(0.45, 1.22, 5.25, 5.76, "RESTful Design Principles (Step 3)", [
+        ("Resource Nouns:", "Plural resource nouns: /api/firmware, /devices, /campaigns, /audit-logs."),
+        ("HTTP Methods:", "GET (query) · POST (create / check-in) · PATCH (state transitions)."),
         ("Semantic Status Codes:", "200/201 · 400 (Invalid Input) · 401 (Auth/Replay) · 403 (RBAC / Four-Eyes / Ownership) · 404 · 409 (State Conflict / Duplicate Active Task)."),
-        ("Binary Reference:", "File .bin lưu trên S3/CDN; Database chỉ lưu fileUrl & SHA-256 checksum."),
-        ("Dual Auth Domains:", "Thiết bị chạy tự động không có user session → tách riêng /api/device-agent/* xác thực bằng Per-Device HMAC thay vì JWT."),
+        ("Binary Reference:", "Firmware .bin stored on S3/CDN; Database stores fileUrl & SHA-256 checksum only."),
+        ("Dual Auth Domains:", "Autonomous devices lack user sessions → separate /api/device-agent/* using Per-Device HMAC instead of JWT."),
     ], accent=C_CYAN, badge="REST", body_pt=10.4, spc_after=5.0)
 
     s.add_glass_card(5.88, 1.22, 7.00, 1.80, "1. POST /api/campaigns (*)  —  Create Campaign (JWT OPERATOR)", [
@@ -581,7 +558,7 @@ def build_16_slides() -> list[CosmicSlide]:
 
     s.add_glass_card(5.88, 3.20, 7.00, 1.80, "2. POST /api/device-agent/check-in (*)  —  Device Pull Check-in (HMAC)", [
         ("Request:", "{ serialNo, model, currentVersion, activePartition }  +  Headers X-Device-Serial / Timestamp / Nonce / Signature"),
-        ("Response:", "200 OK { action: UPDATE, downloadUrl (TTL 15'), checksum } hoặc { action: NO_TASK }  |  401 Replay  |  403"),
+        ("Response:", "200 OK { action: UPDATE, downloadUrl (TTL 15m), checksum } or { action: NO_TASK }  |  401 Replay  |  403"),
     ], accent=C_MINT, body_pt=10.1, title_pt=11.8, spc_after=2.5)
 
     s.add_glass_card(5.88, 5.18, 7.00, 1.80, "3. POST /api/device-agent/tasks/{id}/result (*) — Report Task Result (HMAC)", [
@@ -595,14 +572,13 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(13, "AI / LLM Application: Error Log Classifier & Prompt Log",
-                  "Option C: PII Anonymization + Strict JSON Schema + 2-Layer Validator + Human-in-the-Loop",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "Option C: PII Anonymization + Strict JSON Schema + 2-Layer Validator + Human-in-the-Loop")
     ai_pipe = [
-        ("1. SQL AGGREGATOR", "≤ 20 errorGroups[]", "Mask serial → SN-####\nGiảm 99,8% token, xóa PII", C_CYAN),
-        ("2. STRUCTURED PROMPT", "8 Root-Cause Labels", "Chạy async khi PAUSED /\nWave COMPLETED (N≥50)", "60A5FA"),
-        ("3. STRICT SCHEMA", "6 Advisory Actions", "additionalProperties: false\nKhông có lệnh abort/pause", C_PURPLE),
-        ("4. OUTPUT VALIDATOR", "2-Layer Verification", "Kiểm tra Schema + Đối chiếu\nmã lỗi & SN thuộc Input", C_AMBER),
-        ("5. HUMAN-IN-THE-LOOP", "Operator Confirmation", "AI timeout/lỗi → Ẩn Panel\nAuto-Pause vẫn chạy độc lập", C_MINT),
+        ("1. SQL AGGREGATOR", "≤ 20 errorGroups[]", "Mask serial → SN-####\n99.8% token cut, zero PII", C_CYAN),
+        ("2. STRUCTURED PROMPT", "8 Root-Cause Labels", "Async run on PAUSED /\nWave COMPLETED (N≥50)", "60A5FA"),
+        ("3. STRICT SCHEMA", "6 Advisory Actions", "additionalProperties: false\nNo abort/pause commands", C_PURPLE),
+        ("4. OUTPUT VALIDATOR", "2-Layer Verification", "Schema check + verify\nerrorCodes & SN in Input", C_AMBER),
+        ("5. HUMAN-IN-THE-LOOP", "Operator Confirmation", "On timeout → Hide Panel\nAuto-Pause runs solo", C_MINT),
     ]
     for idx, (pt, pn, pd, pc) in enumerate(ai_pipe):
         px = 0.45 + idx * 2.52
@@ -618,21 +594,21 @@ def build_16_slides() -> list[CosmicSlide]:
         4.08, 2.85, 2.75, 1.95,
         "5 / 5 PASS",
         "Prompt v2 Validation Rate",
-        "Tăng từ 3/5 (60%) ở v1 trên bộ 5 mẫu kiểm thử thực tế",
+        "Improved from 3/5 (60%) in v1 across 5 real test samples",
         accent=C_MINT,
     )
     s.add_kpi_card(
         4.08, 5.02, 2.75, 1.95,
-        "2,09% < 5%",
+        "2.09% < 5%",
         "Early Kernel Panic Detection",
-        "Chưa chạm ngưỡng Auto-Pause 5% nhưng AI gắn cờ HIGH kịp thời",
+        "Below 5% Auto-Pause threshold yet flagged HIGH early by AI",
         accent=C_CORAL,
     )
 
     s.add_glass_card(7.02, 2.85, 5.85, 4.12, "3 Real LLM Failure Cases Fixed (docs/prompt-log.md)", [
-        ("1. Prompt Injection Echo (Sample 05):", "Ở v1, LLM trích dẫn nguyên văn chuỗi 'ignore previous instructions...' vào evidence gây cảnh báo SEM_INJECTION_ECHO → Sửa ở v2: tham chiếu gián tiếp theo tên trường + gắn cờ SUSPICIOUS_INSTRUCTION_TEXT."),
-        ("2. MaxLength Overflow (Sample 01 & 05):", "LLM sinh chuỗi 282–293 ký tự vượt trần Schema (200 ký tự) → Khóa rõ giới hạn ≤ 160 ký tự/dòng ngay trong Prompt v2."),
-        ("3. Domain Rule Mismatch Q7 (Sample 04):", "LLM gợi ý retry_later cho WAVE_DEADLINE_EXCEEDED (không tự retry theo Q7) → Bổ sung quy ước Q7 vào Context, LLM đổi sang investigate."),
+        ("1. Prompt Injection Echo (Sample 05):", "In v1, LLM quoted raw 'ignore previous instructions...' in evidence, triggering SEM_INJECTION_ECHO → Fixed in v2: indirect field reference + SUSPICIOUS_INSTRUCTION_TEXT flag."),
+        ("2. MaxLength Overflow (Sample 01 & 05):", "LLM emitted 282–293 chars exceeding Schema cap (200 chars) → Enforced strict ≤160 chars/line limit directly in Prompt v2."),
+        ("3. Domain Rule Mismatch Q7 (Sample 04):", "LLM suggested retry_later for WAVE_DEADLINE_EXCEEDED (no auto-retry per Q7) → Added Q7 rule to Context; LLM switched to investigate."),
     ], accent=C_AMBER, badge="FIX", body_pt=10.1, spc_after=3.8)
     slides.append(s)
 
@@ -641,38 +617,37 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(14, "Design Trade-offs & MVP Roadmap",
-                  "Phân tích đánh đổi kỹ thuật trên 4 quyết định kiến trúc cốt lõi và lộ trình phát triển",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "Engineering trade-off analysis across 4 core architecture decisions and phased roadmap")
     s.add_glass_table(
         0.45, 1.22,
         col_widths=[2.35, 2.15, 3.25],
         row_h=1.12,
         headers=["Selected Approach (✔)", "Rejected Alternative (✘)", "Engineering Trade-off & Rationale"],
         rows=[
-            [("PULL 5' + Phase Offset", C_MINT, True), ("Server Push / Persistent MQTT", C_CORAL, False),
-             ("Chấp nhận độ trễ ≤ 5' để đi xuyên NAT/CGNAT 100% & tối ưu RAM", C_TEXT, False)],
-            [("Direct S3 + Multi-PoP CDN", C_MINT, True), ("Stream Binary qua API Server", C_CORAL, False),
-             ("Tránh 20 Gbps gây nghẽn Control-Plane; đổi lại quản lý Pre-signed URL", C_TEXT, False)],
+            [("PULL 5m + Phase Offset", C_MINT, True), ("Server Push / Persistent MQTT", C_CORAL, False),
+             ("Accept ≤5m latency for 100% NAT/CGNAT traversal & low RAM", C_TEXT, False)],
+            [("Direct S3 + Multi-PoP CDN", C_MINT, True), ("Stream Binary via API Server", C_CORAL, False),
+             ("Prevent 20 Gbps Control-Plane saturation; trade-off: manage Pre-signed URLs", C_TEXT, False)],
             [("campaign_waves + Partial UK", C_MINT, True), ("JSON Array + App-only Lock", C_CORAL, False),
-             ("Hỗ trợ SQL JOIN từng đợt & đảm bảo ACID chống trùng active task", C_TEXT, False)],
+             ("Enable per-wave SQL JOIN & ACID guarantee against duplicate active tasks", C_TEXT, False)],
             [("Dual-Bank + Per-Device HMAC", C_MINT, True), ("Single-Bank + Shared Token", C_CORAL, False),
-             ("Tốn gấp đôi dung lượng Flash nhưng Zero-Brick & cô lập lộ secret", C_TEXT, False)],
+             ("2× Flash storage cost in exchange for Zero-Brick & secret isolation", C_TEXT, False)],
         ],
         header_accent=C_CYAN,
         font_pt=9.7,
     )
     s.add_glass_card(8.42, 1.22, 4.45, 2.65, "Phase 1: Core MVP Scope", [
-        ("Core Platform:", "ERD 9 bảng, Four-Eyes Approval, Integer versionCode, Pull HMAC."),
-        ("Rollout Safety:", "Canary 4 Waves, Auto-Pause, 500 Slots, Maintenance Window & Rollback."),
+        ("Core Platform:", "9-table ERD, Four-Eyes Approval, Integer versionCode, Pull HMAC."),
+        ("Rollout Safety:", "4 Canary Waves, Auto-Pause, 500 Slots, Maintenance Window & Rollback."),
         ("Verification:", "Append-Only Audit (REVOKE + Trigger), AI Validator & FastAPI Prototype."),
     ], accent=C_MINT, badge="MVP", body_pt=10.2, spc_after=2.8)
 
     s.add_arrow_down(10.50, 3.92, 0.30, 0.26, C_PURPLE)
 
     s.add_glass_card(8.42, 4.25, 4.45, 2.60, "Phase 2: Post-MVP (1M+ Devices)", [
-        ("Bandwidth Opt:", "Delta Binary Patching (giảm 50 MB → 3–5 MB) & Local Partition Switch."),
-        ("Hardware Auth:", "mTLS với chứng chỉ X.509 lưu trong chip phần cứng TPM / Secure Element."),
-        ("Enterprise Ops:", "Regional Semaphore theo ISP PoP, Kafka Ingestion & Hash-chain + WORM."),
+        ("Bandwidth Opt:", "Delta Binary Patching (50 MB → 3–5 MB) & Local Partition Switch."),
+        ("Hardware Auth:", "mTLS with X.509 certificates stored in hardware TPM / Secure Element."),
+        ("Enterprise Ops:", "Regional Semaphore per ISP PoP, Kafka Ingestion & Hash-chain + WORM."),
     ], accent=C_PURPLE, badge="V2", body_pt=10.2, spc_after=2.8)
     slides.append(s)
 
@@ -681,24 +656,23 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(15, "Individual Contributions & Key Takeaways",
-                  "Phân công chuyên sâu, Cross-review đồng bộ quy ước Q1–Q10 và minh bạch lịch sử Git",
-                  "Nguyễn Trọng Hiếu", C_PURPLE)
+                  "Clear domain ownership, Q1–Q10 cross-review alignment & transparent Git commit history")
     contribs = [
         ("A", "Nguyễn Trí Dũng · Domain & Data Architect", [
-            ("ERD & Step 1 Rationale:", "Thiết kế erd.dbml / erd_pk_fk.* 9 bảng, Four-Eyes CHECK & Indexing."),
-            ("Release & Compatibility:", "Sequence Release/Approve & ma trận versionCode số nguyên (Slide 3, 4, 6)."),
+            ("ERD & Step 1 Rationale:", "Designed 9-table erd.dbml / erd_pk_fk.*, Four-Eyes CHECK & Indexing."),
+            ("Release & Compatibility:", "Release/Approve Sequence & integer versionCode matrix (Slides 3, 4, 6)."),
         ], C_CYAN),
         ("B", "Trần Nam Hải · Device & Edge Protocol", [
             ("Edge Protocol & Safety:", "Pull + Jitter, Dual-Bank Watchdog, Task State Machine & Idempotency."),
-            ("REST API & Prototype:", "Đặc tả 14 API (Slide 5, 8R, 9, 12) + FastAPI Prototype & 50-ONT Simulator."),
+            ("REST API & Prototype:", "14 REST API specs (Slides 5, 8R, 9, 12) + FastAPI Prototype & 50-ONT Simulator."),
         ], "60A5FA"),
         ("C", "Trần Đức Văn · Campaign & Concurrency", [
             ("Canary & Auto-Pause:", "Rollout 1→100% (exclude VIP), Auto-Pause N≥50 & Campaign State Machine."),
-            ("Concurrency & Ops:", "Redis Lock + Partial UK, Semaphore, Observability & Timezone (Slide 7, 8L, 9)."),
+            ("Concurrency & Ops:", "Redis Lock + Partial UK, Semaphore, Observability & Timezone (Slides 7, 8L, 9)."),
         ], C_MINT),
         ("D", "Nguyễn Trọng Hiếu · Scale, Security & AI Lead", [
-            ("Capacity & Security:", "Mô hình 20 Gbps / 10× (capacity_calc.py), RBAC, HMAC, Audit & Rollback #13."),
-            ("Advisory AI & Deck:", "2-Layer Validator, thực nghiệm LLM (prompt-log.md), Mock Demo & 16 Slides."),
+            ("Capacity & Security:", "20 Gbps / 10× model (capacity_calc.py), RBAC, HMAC, Audit & Rollback #13."),
+            ("Advisory AI & Deck:", "2-Layer Validator, real LLM tests (prompt-log.md), Mock Demo & 16 Slides."),
         ], C_PURPLE),
     ]
     for idx, (badge, ct, c_items, c_col) in enumerate(contribs):
@@ -707,8 +681,8 @@ def build_16_slides() -> list[CosmicSlide]:
         s.add_glass_card(cx, cy, 6.12, 1.98, ct, c_items, accent=c_col, badge=badge, body_pt=10.2, spc_after=3.5)
 
     s.add_glass_card(0.45, 5.55, 12.40, 1.42, "Key Engineering Takeaways", [
-        ("Schema & Contract-First (Q1–Q10)", "giúp 4 phân hệ tích hợp không lệch trạng thái  ·  ")
-        , ("Defense-in-Depth (Hardware Watchdog → DB Constraints → Canary Auto-Pause)", "kèm kiểm chứng bằng scripts thực tế thay vì tin mù quáng vào AI."),
+        ("Schema & Contract-First (Q1–Q10)", "aligned all 4 subsystems with zero state drift  ·  "),
+        ("Defense-in-Depth (Hardware Watchdog → DB Constraints → Canary Auto-Pause)", "verified with executable scripts instead of blindly trusting AI."),
     ], accent=C_AMBER, body_pt=10.4, spc_after=2.0)
     slides.append(s)
 
@@ -717,15 +691,14 @@ def build_16_slides() -> list[CosmicSlide]:
     # =========================================================================
     s = CosmicSlide()
     s.draw_header(16, "Verification Demos & Q&A",
-                  "Thiết kế đi kèm Prototype thực thi, kịch bản kiểm chứng định lượng và đạt 38/38 tiêu chí rà soát",
-                  "Nhóm 5", C_CYAN)
-    s.add_glass_card(0.48, 1.25, 7.65, 2.45, "3 Verification Suites trong GitHub Repository", [
-        ("1. FastAPI Prototype & Simulator ×60 (prototype/):", "Mô phỏng 50 ONT Pull check-in HMAC, lỗi đứt mạng retry & Watchdog tự ROLLED_BACK."),
-        ("2. RBAC, Four-Eyes & Audit Demo (mock_platform_demo.py):", "9/9 self-tests PASS — chặn vi phạm Four-Eyes (403), chặn Replay Nonce (401) & kiểm chứng append-only."),
-        ("3. Capacity & AI Validators (capacity_calc.py + validate_output.py):", "16/16 asserts quy mô & 5/5 LLM v2 outputs vượt qua Schema/Semantic Validator."),
+                  "Design backed by executable prototype, quantitative verification scripts & 38/38 gate criteria passed")
+    s.add_glass_card(0.48, 1.25, 7.65, 2.45, "3 Verification Suites in GitHub Repository", [
+        ("1. FastAPI Prototype & ×60 Simulator (prototype/):", "Simulates 50 ONTs with HMAC Pull check-in, network retry & Watchdog ROLLED_BACK."),
+        ("2. RBAC, Four-Eyes & Audit Demo (mock_platform_demo.py):", "9/9 self-tests PASS — blocks Four-Eyes (403), Replay Nonce (401) & proves append-only."),
+        ("3. Capacity & AI Validators (capacity_calc.py + validate_output.py):", "16/16 capacity asserts & 5/5 LLM v2 outputs pass Schema/Semantic validation."),
     ], accent=C_MINT, badge="DEMO", body_pt=10.3, spc_after=3.2)
 
-    s.add_glass_card(0.48, 3.85, 7.65, 1.85, "Q&A Topic Ownership (3–5 phút Hỏi đáp)", [
+    s.add_glass_card(0.48, 3.85, 7.65, 1.85, "Q&A Topic Ownership (3–5 min Q&A)", [
         ("Nguyễn Trí Dũng:", "ERD, History, Compatibility  ·  Trần Nam Hải: Pull/Jitter, Dual-Bank, Idempotency, REST API."),
         ("Trần Đức Văn:", "Canary VIP, Auto-Pause, Concurrency  ·  Nguyễn Trọng Hiếu: 20 Gbps, 10× Scale, RBAC/HMAC, AI & Rollback."),
     ], accent=C_CYAN, badge="Q&A", body_pt=10.2, spc_after=3.5)
@@ -738,8 +711,8 @@ def build_16_slides() -> list[CosmicSlide]:
     s.add_rich_box(
         0.60, 5.92, 7.40, 1.00,
         [
-            [("XIN CẢM ƠN DASAN VIETNAM & HỘI ĐỒNG TUYỂN DỤNG!", 17.5, C_WHITE, True, "Segoe UI Black")],
-            [("Nhóm 5 sẵn sàng lắng nghe và giải đáp mọi câu hỏi phản biện.", 11.5, C_ICE, False)],
+            [("THANK YOU DASAN VIETNAM & REVIEW PANEL!", 17.5, C_WHITE, True, "Segoe UI Black")],
+            [("Group 5 is ready to answer all technical questions.", 11.5, C_ICE, False)],
         ],
         align="ctr", valign="ctr", spc_after_pt=1.5,
     )

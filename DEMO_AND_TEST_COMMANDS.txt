@@ -1,0 +1,101 @@
+================================================================================
+  DASAN FIRMWARE ROLLOUT PLATFORM — NHOM 5 (KITS 2026 HANOI)
+  TONG HOP LENH CHAY TEST / DEMO & TAI KHOAN DB CO SAN (WINDOWS CMD)
+================================================================================
+
+--------------------------------------------------------------------------------
+A. TAI KHOAN & DU LIEU DB CO SAN (SEED DATA)
+--------------------------------------------------------------------------------
+1. Tai khoan Swagger UI & Mock Platform (docs\member-d\mock_platform_demo.py — cong 8080):
+   - DEVELOPER : dev@dasan.local       / Dev@123    (Upload firmware)
+   - QA        : qa1@dasan.local       / Qa1@123    (Approve Four-Eyes)
+   - OPERATOR  : operator@dasan.local  / Op@123     (Tao/chay Campaign & Rollback)
+   - ADMIN     : admin@dasan.local     / Admin@123  (Deprecate & doc audit_logs)
+
+   Du lieu nen co san trong mock_platform_demo.py:
+   - targetGroupId : grp-hanoi (ISP-A Hanoi Residential)
+   - Baseline FW   : fw-230 (DASAN-H660GM v2.3.0, APPROVED)
+   - 2 ONT mau     : DSN-H660-0001 (secret: demo-secret-0001-not-real)
+                     DSN-H660-0002 (secret: demo-secret-0002-not-real)
+
+2. Tai khoan & DB mau trong FastAPI Prototype (prototype\dasan_proto.db — cong 8000):
+   - Members seed  : admin@example.local, developer@example.local,
+                     qa@example.local, operator@example.local
+   - Group         : ISP-Alpha FTTH Hanoi (Asia/Ho_Chi_Minh)
+   - Firmware      : 1.9.0 (qua cu), 2.3.0 (hien tai), 2.4.1 (muc tieu, APPROVED)
+   - Thiet bi      : 50 ONT DASAN-H660GM (48 may v2.3.0 + 2 may v1.9.0 INCOMPATIBLE),
+                     moi may co secret HMAC rieng trong bang device_credentials.
+
+--------------------------------------------------------------------------------
+B. 5 BO LENH CHAY TEST & DEMO (COPY-PASTE TRUC TIEP TREN WINDOWS CMD)
+--------------------------------------------------------------------------------
+
+[1] DEMO BAO MAT RBAC, FOUR-EYES, ANTI-REPLAY, AUDIT & ROLLBACK #13 (CONG 8080)
+--------------------------------------------------------------------------------
+cd C:\Kist
+python docs\member-d\mock_platform_demo.py --self-test
+
+:: Hoac bat Swagger UI de bam test truc tiep tai http://localhost:8080/docs
+python docs\member-d\mock_platform_demo.py --port 8080
+
+:: Kich ban bam nhanh 7 buoc tren Swagger (http://localhost:8080/docs):
+::   TC-01: Login dev@dasan.local / Dev@123 -> Authorize -> POST /api/firmware -> 201 (copy id)
+::   TC-02: Giu token DEV -> PATCH /api/firmware/{id}/approve -> 403 (chan tu duyet)
+::   TC-03: Login operator@dasan.local / Op@123 -> POST /api/campaigns (fw chua duyet) -> 409
+::   TC-04: Login qa1@dasan.local / Qa1@123 -> PATCH /api/firmware/{id}/approve -> 200 APPROVED
+::   TC-05: Token OPERATOR -> POST /api/campaigns (targetGroupId: "grp-hanoi") -> 201 RUNNING
+::   TC-06: POST /api/ai/validate -> mau chuan 200 OK; doi suggestedAction="abort" -> 422
+::   TC-07: GET /api/audit-logs voi OPERATOR -> 403; login admin@dasan.local / Admin@123 -> 200 OK
+
+
+[2] DEMO FASTAPI DEVICE AGENT & MO PHONG 50 ONT TUA NHANH x60 (CONG 8000)
+--------------------------------------------------------------------------------
+:: Cua so CMD 1 (Bat Server — Swagger tai http://localhost:8000/docs):
+cd C:\Kist\prototype
+set DASAN_TIME_SCALE=60
+python -m device_agent.seed --devices 50 --max-concurrent 10 --open-all-waves
+python -m uvicorn device_agent.main:app --port 8000
+
+:: (Luu y: BO co --open-all-waves neu muon test chi mo Wave 1 = 5 may, khoa Wave 2 = 45 may)
+
+:: Cua so CMD 2 (Chay 50 ONT trong 40 giay thuc te = 40 phut ao):
+cd C:\Kist\prototype
+set DASAN_TIME_SCALE=60
+python -m simulator.device_sim --devices 50 --duration 40 --bootloop 0.05
+
+
+[3] DEMO MO PHONG 4 WAVE (1% -> 10% -> 50% -> 100%) & AUTO-PAUSE TAI WAVE 3
+--------------------------------------------------------------------------------
+cd C:\Kist
+:: Kich ban chuan: hoan tat du 4/4 Wave cho 50.000 may
+python docs\member-d\demo_4waves_sim.py
+
+:: Kich ban su co: loi lo phan cung o Wave 3 -> Auto-Pause bao ve 44.440 may + AI Advisory
+python docs\member-d\demo_4waves_sim.py --scenario autopause
+
+
+[4] TEST QUY MO & NANG LUC HE THONG (16/16 ASSERTS PASS — SLIDE 10)
+--------------------------------------------------------------------------------
+cd C:\Kist
+python docs\member-d\capacity_calc.py
+
+
+[5] TEST HAU KIEM AI OUTPUT VALIDATOR (PROMPT v1 BI CHAN -> v2 PASS 5/5 — SLIDE 13)
+--------------------------------------------------------------------------------
+cd C:\Kist
+:: Tu kiem thu bo Validator (3 test mau)
+python docs\member-d\validate_output.py --self-test
+
+:: So sanh truc tiep Sample 05: v1 BI CHAN (SEM_INJECTION_ECHO) vs. v2 PASS 0 loi
+python docs\member-d\validate_output.py docs\member-d\ai-outputs\v1\05_out_v1.json --input docs\member-d\ai-samples\05_hard_input_injection.json
+python docs\member-d\validate_output.py docs\member-d\ai-outputs\v2\05_out_v2.json --input docs\member-d\ai-samples\05_hard_input_injection.json
+
+:: Kiem dinh hang loat ca 5 mau Prompt v2 (5/5 PASS)
+for %i in (01_isp_wide_download 02_checksum_one_model 03_bootloop_after_install 04_mixed_causes 05_hard_input_injection) do @for /f "tokens=1 delims=_" %n in ("%i") do python docs\member-d\validate_output.py docs\member-d\ai-outputs\v2\%n_out_v2.json --input docs\member-d\ai-samples\%i.json
+
+
+--------------------------------------------------------------------------------
+GHI CHU POWERSHELL:
+Neu chay bang PowerShell thay CMD, doi:
+  set DASAN_TIME_SCALE=60   --->   $env:DASAN_TIME_SCALE="60"
+================================================================================
